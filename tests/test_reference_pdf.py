@@ -48,7 +48,8 @@ class ReferenceFilesTest(unittest.TestCase):
         self.source.unlink()
         reopened = ReferencePDFs(self.saved)
         self.assertEqual(reopened.list_books("固定搭配"), [(key, self.source.name)])
-        managed = self.saved / (key + ".pdf")
+        # Windows runners can expose the temporary directory through a short path.
+        managed = (self.saved / (key + ".pdf")).resolve()
         self.assertEqual(managed.read_bytes(), pdf_bytes("first"))
         with patch("reference_pdf.sys.platform", "win32"), patch.object(os, "startfile", create=True) as launch:
             reopened.open(key)
