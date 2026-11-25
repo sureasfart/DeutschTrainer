@@ -1,0 +1,5 @@
+id,category,english,german,prompt,answer
+example-umbrella,noun,umbrella,der Regenschirm,写出以 R 开头的德语名词，包含主格单数定冠词。,der Regenschirm
+example-dance,verb,to dance,tanzen,写出以 t 开头的德语动词原形。,tanzen
+example-do-without,prep,to do without something,verzichten auf + Akk.,填入介词。 Heute verzichte ich ___ meinen Kaffee.,auf
+example-let-someone-know,phrase,to let someone know,jemandem Bescheid geben,填入以 g 开头的动词原形。 Bitte sag mir vor Freitag Bescheid! Kannst du auch Lea Bescheid ___?,geben
