@@ -240,10 +240,6 @@ class Store:
         return bool(self._db.execute("SELECT 1 FROM cards WHERE library_id=? AND english='' LIMIT 1",
                                      (self._active,)).fetchone())
 
-    def has_bilingual_cards(self):
-        return bool(self._db.execute("SELECT 1 FROM cards WHERE library_id=? AND english<>'' LIMIT 1",
-                                     (self._active,)).fetchone())
-
     def noun_form_sample(self, suffix):
         rows = self._db.execute("""
             SELECT id, category, english, german, prompt, answer FROM cards WHERE card_pk IN (
