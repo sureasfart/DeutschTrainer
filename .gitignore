@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.build-env/
+.venv/
+build/
+dist/
+*.spec
+*.sqlite3*
+*.db
+.env*
+reference_pdfs/
