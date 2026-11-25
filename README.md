@@ -1,8 +1,8 @@
-# 词间 · 英德学习手册
+# 词间 · 德语学习手册
 
 一款离线 Python 桌面应用。界面使用简体中文，学习材料使用英语和德语。首次打开就可以练习，答题记录保存在本机。
 
-`main` 是正式发布的 Tkinter 桌面版。[web 分支](https://github.com/sureasfart/DeutschTrainer-Web/tree/web) 保存本机浏览器实验版。
+`main` 是正式发布的 Tkinter 桌面版。[web 分支](https://github.com/sureasfart/DeutschTrainer-Web/tree/web) 保存 Web 实验版。
 
 ## Windows 免安装包
 
