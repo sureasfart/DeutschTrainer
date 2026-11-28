@@ -54,6 +54,7 @@ class Store:
         self.path = None if str(path) == ":memory:" else Path(path).resolve()
         if self.path is not None:
             self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.owner = ""
         self._seeds = tuple(seeds)
         self._db = sqlite3.connect(path, timeout=10)
         self._db.row_factory = sqlite3.Row
@@ -68,6 +69,8 @@ class Store:
                 elif version != 1:
                     raise ValueError("词库数据版本较新，请使用相应版本的程序打开")
                 self._db.execute("CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+                if "owner" not in [r[1] for r in self._db.execute("PRAGMA table_info(attempts)")]:
+                    self._db.execute("ALTER TABLE attempts ADD COLUMN owner TEXT NOT NULL DEFAULT ''")
                 if expansion_parents:
                     self._upgrade_practice_cards(expansion_parents)
                 self._active = self._db.execute("SELECT library_id FROM last_library").fetchone()[0]
@@ -207,22 +210,26 @@ class Store:
 
     def get_preference(self, key, default=""):
         row = self._db.execute("SELECT value FROM preferences WHERE library_id=? AND key=?",
-                               (self._active, key)).fetchone()
+                               (self._active, self.owner + ":" + key if self.owner else key)).fetchone()
         return default if row is None else row[0]
 
     def set_preference(self, key, value):
         with self._db:
             self._db.execute("""INSERT INTO preferences (library_id, key, value) VALUES (?, ?, ?)
                 ON CONFLICT(library_id,key) DO UPDATE SET value=excluded.value""",
-                (self._active, key, value))
+                (self._active, self.owner + ":" + key if self.owner else key, value))
 
     def get_theme(self):
+        if self.owner:
+            return self.get_preference("theme", "light")
         row = self._db.execute("SELECT value FROM app_settings WHERE key='theme'").fetchone()
         return "dark" if row and row[0] == "dark" else "light"
 
     def set_theme(self, mode):
         if mode not in ("light", "dark"):
             raise ValueError("不支持的主题")
+        if self.owner:
+            return self.set_preference("theme", mode)
         with self._db:
             self._db.execute("""INSERT INTO app_settings (key, value) VALUES ('theme', ?)
                 ON CONFLICT(key) DO UPDATE SET value=excluded.value""", (mode,))
@@ -287,30 +294,30 @@ class Store:
             raise ValueError("correct 必须是布尔值")
         with self._db:
             result = self._db.execute("""
-                INSERT INTO attempts (library_id, card_pk, direction, response, correct, local_day)
-                SELECT library_id, card_pk, ?, ?, ?, ? FROM cards WHERE library_id=? AND id=?
-            """, (direction, response, int(correct), date.today().isoformat(), self._active, card_id))
+                INSERT INTO attempts (library_id, card_pk, direction, response, correct, local_day, owner)
+                SELECT library_id, card_pk, ?, ?, ?, ?, ? FROM cards WHERE library_id=? AND id=?
+            """, (direction, response, int(correct), date.today().isoformat(), self.owner, self._active, card_id))
             if result.rowcount != 1:
                 raise ValueError("词条已被删除")
 
     def stats(self, day=None):
         today, correct = self._db.execute("""
-            SELECT COUNT(*), COALESCE(SUM(correct), 0) FROM attempts WHERE library_id=? AND local_day=?
-        """, (self._active, (day or date.today()).isoformat())).fetchone()
+            SELECT COUNT(*), COALESCE(SUM(correct), 0) FROM attempts WHERE library_id=? AND owner=? AND local_day=?
+        """, (self._active, self.owner, (day or date.today()).isoformat())).fetchone()
         return {"today": today, "correct": correct, "pending": len(self.mistakes())}
 
     def mistakes(self):
         rows = self._db.execute("""
             WITH pairs AS (
                 SELECT card_pk, direction, MAX(attempt_id) AS latest, SUM(1-correct) AS errors
-                FROM attempts WHERE library_id=? AND card_pk IS NOT NULL GROUP BY card_pk, direction
+                FROM attempts WHERE library_id=? AND owner=? AND card_pk IS NOT NULL GROUP BY card_pk, direction
             )
             SELECT cards.id, cards.category, cards.english, cards.german, cards.prompt, cards.answer,
                    pairs.direction, attempts.response, pairs.errors
             FROM pairs JOIN attempts ON attempts.attempt_id = pairs.latest
             JOIN cards ON cards.card_pk = pairs.card_pk
             WHERE attempts.correct = 0 ORDER BY pairs.latest DESC
-        """, (self._active,))
+        """, (self._active,self.owner))
         return [dict(row) for row in rows]
 
     def preview_csv(self, path):

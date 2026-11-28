@@ -9,3 +9,4 @@ dist/
 *.db
 .env*
 reference_pdfs/
+.shared-preview/

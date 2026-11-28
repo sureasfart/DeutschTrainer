@@ -50,6 +50,7 @@ async function request(url, body, json = true) {
   const headers = {"X-Trainer":"web"};
   if (json) headers["Content-Type"] = "application/json";
   const response = await fetch(url, {method:"POST", headers, body:json ? JSON.stringify(body) : body});
+  if (response.status === 401) { location.replace("/login"); throw Error("请登录"); }
   const payload = await response.json();
   if (!response.ok) throw Error(payload.error || "请求失败，请刷新后重试。");
   return payload;
@@ -59,6 +60,11 @@ function api(key, data = {}) {
 }
 function applyState(next) {
   state = next;
+  const admin = !state.shared || state.admin;
+  $("create").hidden = !admin;
+  document.querySelector('[data-page="library"]').hidden = !admin;
+  $("invite").hidden = !(state.shared && state.admin);
+  if (state.shared) $("quit").textContent = "退出登录 · " + state.username;
   const lib = $("libraries");
   lib.replaceChildren(...state.libraries.map(([id, name]) => new Option(name, id)));
   lib.value = state.library;
@@ -187,8 +193,7 @@ function drawQuestion() {
         form.querySelectorAll("input,button").forEach(n => n.disabled = true);
         status.textContent = "参考答案：" + result.answer + "　·　已加入错题集";
         status.classList.add("error");
-        const next = button("下一题 ↵", advance);
-        sheet.append(next); next.focus();
+        next.focus({preventScroll:true});
       }
     } finally {s.busy = false;}
   }
@@ -201,8 +206,24 @@ function drawQuestion() {
     form.append(entry);
     form.onsubmit = guard(event => {event.preventDefault(); return submit(entry.value);});
   }
-  sheet.append(form,status);
-  form.querySelector("input")?.focus({preventScroll:true});
+  const next = button("下一题", async () => {
+    if (s.busy || s !== session) return;
+    if (s.waiting) {advance(); return;}
+    s.busy = true; next.disabled = true;
+    try {
+      const result = await api("skip",{round:s.round,index:q.index});
+      if (s !== session) return;
+      s.question = result.next; feedback = ""; drawQuestion();
+    } finally {s.busy=false; next.disabled=false;}
+  });
+  const actions = el("div",undefined,"practice-actions");
+  if (!q.options.length) {
+    const send = button("提交答案",() => submit(form.querySelector("input").value),"primary");
+    actions.append(send);
+  }
+  actions.append(next);
+  sheet.append(form,status,actions);
+  if (!matchMedia("(pointer: coarse)").matches) form.querySelector("input")?.focus({preventScroll:true});
 }
 function advance() {if (session?.waiting) {session.waiting = false; drawQuestion();}}
 document.addEventListener("keydown", e => {
@@ -302,12 +323,14 @@ async function reference(rev) {
   if (rev !== revision) return;
   const bar = el("div",undefined,"bar"), pdfs = el("div",undefined,"pdfs"), output = el("div");
   const search = input("","search"); search.placeholder = "在本表中查找";search.setAttribute("aria-label","检索速查表");
-  bar.append(search,fileButton("导入 PDF","pdf",async file => {
+  bar.append(search);
+  if (!state.shared || state.admin) bar.append(fileButton("导入 PDF","pdf",async file => {
     await upload("pdf",file,section); if (rev === revision) await render();
   }));
   for (const [digest,name] of data.books) {
     const link = el("a",name); link.href="/pdf/"+digest; link.target="_blank";link.rel="noopener";
-    pdfs.append(link,button("移除",() => modal("移除 PDF",[el("p","从当前栏目移除「"+name+"」？")],async () => {
+    pdfs.append(link);
+    if (!state.shared || state.admin) pdfs.append(button("移除",() => modal("移除 PDF",[el("p","从当前栏目移除「"+name+"」？")],async () => {
       await api("delete-pdf",{section,digest});await render();
     },"确认移除"),"link"));
   }
@@ -337,9 +360,19 @@ $("theme").onclick = guard(async () => {
   const theme = state.theme==="dark" ? "light" : "dark";
   await api("theme",{theme}); state.theme=theme;applyTheme(theme);
 });
-$("quit").onclick = () => modal("退出应用",[el("p","结束本机 Web 服务并保存学习进度。")],async () => {
+$("invite").onclick = () => {
+  const name=input(); name.required=true;
+  modal("创建学员账号",[field("账号名",name)],async () => {
+    const user=await api("invite",{name:name.value});
+    setTimeout(() => modal("请私下转交给学员",[el("p","账号："+user.name),el("p","一次性密码："+user.temporary)],async()=>{},"完成"),0);
+  },"创建");
+};
+$("quit").onclick = guard(async () => {
+  if (state.shared) {await api("logout");location.replace("/login");return;}
+  modal("退出应用",[el("p","结束本机 Web 服务并保存学习进度。")],async () => {
   await api("quit"); ++revision;session=null;document.body.replaceChildren(blank("词间已退出，可以关闭此标签页。"));
 },"退出");
+});
 guard(async () => {applyState(await api("state"));await render();})();
 setInterval(guard(async () => {
   if (!state || !document.getElementById("metrics") || document.hidden) return;

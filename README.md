@@ -15,3 +15,9 @@
 在 Windows x64 安装构建工具 `python -m pip install PyInstaller==6.19.0`，再运行 `./build.ps1`。构建脚本会启动打包后的程序并使用临时数据库测试。压缩包位于 dist 目录。
 
 感谢 Gregor Weichbrodt、german-nouns 项目贡献者、德语维基词典编者和 German Prepositions Anki 作者 Yuhou Zhou。[上游链接、许可与改编说明](CREDITS.md)
+
+## 多人账号模式
+
+首次在服务端运行 `python web_app.py --init-admin admin` 创建管理员，保存控制台显示的一次性密码。启动 `python web_app.py --shared --port 41764` 后访问 http://127.0.0.1:41764/login 。管理员首次设置个人密码后，使用“创建学员”生成账号和一次性密码，私下发给朋友。学员能练习和查看自己的记录，也能查看公共速查资料。
+
+同一 Wi-Fi 真机测试可指定 `--host 电脑的局域网IPv4地址`。HTTP 局域网预览只使用测试账号。正式上线使用 HTTPS 反向代理，将服务绑定至回环地址，传递原始 Host，并设置 `--origin https://你的域名`。多人版默认保存到 %LOCALAPPDATA%\DeutschTrainer-Shared，与桌面版及单人 Web 版分开。使用自定义数据库时，初始化和启动都传入相同的 `--database` 路径。

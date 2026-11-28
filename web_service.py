@@ -146,6 +146,7 @@ class WebService:
                     if not groups[key]:
                         del groups[key]
         session = Round(s.active_library, cards, bilingual)
+        session.owner = s.owner
         return dict(round=self.remember(self.rounds, session), total=len(cards), question=session.question())
 
     def check_library(self, library):
@@ -170,10 +171,19 @@ class WebService:
             return s.stats()
         elif action == "round":
             return self.start_round(data)
-        elif action == "answer":
+        elif action in ("answer", "skip"):
             session = self.rounds.get(data["round"])
-            if not session or session.library != s.active_library:
+            if not session or session.library != s.active_library or session.owner != s.owner:
                 raise ValueError("本轮练习已结束，请重新开始。")
+            if action == "skip":
+                index = data["index"]
+                if index == session.index - 1 and session.last_result and session.last_result.get("skipped"):
+                    return session.last_result
+                if index != session.index or index >= len(session.cards):
+                    raise ValueError("题目已变更。")
+                session.index += 1
+                session.last_result = dict(skipped=True, next=session.question())
+                return session.last_result
             return session.answer(s, data["index"], data["response"])
         elif action == "mistakes":
             return s.mistakes()
