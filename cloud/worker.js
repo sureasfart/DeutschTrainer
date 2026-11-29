@@ -81,7 +81,14 @@ async function handle(req,env){
   const user=token&&await db.prepare("SELECT u.* FROM users u JOIN sessions s ON u.name=s.name WHERE s.token=? AND s.expires>unixepoch()").bind(token).first();
   if(!user)reject("请登录",401);
   const name=user.name;
-  if(op==="state")return response({cloud:true,shared:true,admin:!!user.admin,username:name,library:"default",libraries:[["default","默认词库"]],categories,directions,filters:{...defaults,...JSON.parse(user.filters)},options,sections:Object.keys(resources.tables),theme:user.theme,stats:await stats(db,name)});
+  if(op==="state")return response({cloud:true,shared:true,admin:!!user.admin,username:name,nickname:user.nickname,library:"default",libraries:[["default","默认词库"]],categories,directions,filters:{...defaults,...JSON.parse(user.filters)},options,sections:Object.keys(resources.tables),theme:user.theme,stats:await stats(db,name)});
+  if(op==="nickname"){
+    if(typeof d.nickname!=="string")reject("昵称无效。");
+    const nickname=d.nickname.trim();
+    if([...nickname].length>24 || /[\u0000-\u001f\u007f]/u.test(nickname))reject("昵称最多 24 个字符，请使用单行文字。");
+    await db.prepare("UPDATE users SET nickname=? WHERE name=?").bind(nickname,name).run();
+    return response({nickname});
+  }
   if(op==="logout"){await db.prepare("DELETE FROM sessions WHERE token=?").bind(token).run();return response({});}
   if(op==="theme"){await db.prepare("UPDATE users SET theme=? WHERE name=?").bind(d.theme==="dark"?"dark":"light",name).run();return response({});}
   if(op==="stats")return response(await stats(db,name));
@@ -90,6 +97,16 @@ async function handle(req,env){
   if(op==="round")return response(await start(db,name,d));
   if(op==="answer"||op==="skip")return response(await submit(db,name,d,op==="skip"));
   if(!user.admin)reject("需要管理员权限",403);
+  if(op==="reset-password"){
+    const target=String(d.name||"").trim().toLowerCase();
+    const temporary=secret(), salt=secret(), hash=await passwordHash(temporary,salt);
+    const [changed]=await db.batch([
+      db.prepare("UPDATE users SET pw=?,salt=?,initial=1,failures=0,window=0 WHERE name=? AND admin=0").bind(hash,salt,target),
+      db.prepare("DELETE FROM sessions WHERE name IN (SELECT name FROM users WHERE name=? AND admin=0)").bind(target)
+    ]);
+    if(!changed.meta.changes)reject("找不到可重置的学员账号。");
+    return response({name:target,temporary});
+  }
   if(op==="invite"){
     const n=String(d.name).trim().toLowerCase();
     if(!/^[\p{L}\p{N}_.-]{2,40}$/u.test(n))reject("账号名无效");

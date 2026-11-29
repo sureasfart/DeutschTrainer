@@ -64,7 +64,12 @@ function applyState(next) {
   $("create").hidden = !admin || state.cloud;
   document.querySelector('[data-page="library"]').hidden = !admin;
   $("invite").hidden = !(state.shared && state.admin);
-  if (state.shared) $("quit").textContent = "退出登录 · " + state.username;
+  $("resetPassword").hidden = $("invite").hidden;
+  $("nickname").hidden = !state.shared;
+  if (state.shared) {
+    $("nickname").textContent = state.nickname || state.username;
+    $("quit").textContent = "退出登录";
+  }
   const lib = $("libraries");
   lib.replaceChildren(...state.libraries.map(([id, name]) => new Option(name, id)));
   lib.value = state.library;
@@ -361,13 +366,26 @@ $("theme").onclick = guard(async () => {
   const theme = state.theme==="dark" ? "light" : "dark";
   await api("theme",{theme}); state.theme=theme;applyTheme(theme);
 });
-$("invite").onclick = () => {
-  const name=input(); name.required=true;
-  modal("创建学员账号",[field("账号名",name)],async () => {
-    const user=await api("invite",{name:name.value});
-    setTimeout(() => modal("请私下转交给学员",[el("p","账号："+user.name),el("p","一次性密码："+user.temporary)],async()=>{},"完成"),0);
-  },"创建");
+$("nickname").onclick = () => {
+  const name = input(state.nickname || "");
+  name.placeholder = state.username;
+  modal("修改昵称", [field("昵称（最多 24 个字符）",name), el("p","登录账号：" + state.username + "。留空时显示账号名。","muted")], async () => {
+    const result = await api("nickname",{nickname:name.value});
+    state.nickname = result.nickname;
+    $("nickname").textContent = state.nickname || state.username;
+  });
 };
+$("invite").onclick = () => studentPasswordDialog(false);
+$("resetPassword").onclick = () => studentPasswordDialog(true);
+function studentPasswordDialog(reset) {
+  const name=input(); name.required=true;
+  const fields=[field("登录账号名",name)];
+  if (reset) fields.push(el("p","确认后，该学员的旧密码立即失效，已登录的设备需要重新登录。学习记录会保留。","muted"));
+  modal(reset ? "重置学员密码" : "创建学员账号",fields,async () => {
+    const user=await api(reset ? "reset-password" : "invite",{name:name.value});
+    setTimeout(() => modal("请私下转交给学员",[el("p","账号："+user.name),el("p","一次性密码："+user.temporary)],async()=>{},"完成"),0);
+  },reset ? "确认重置" : "创建");
+}
 $("quit").onclick = guard(async () => {
   if (state.shared) {await api("logout");location.replace("/login");return;}
   modal("退出应用",[el("p","结束本机 Web 服务并保存学习进度。")],async () => {

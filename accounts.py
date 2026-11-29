@@ -19,6 +19,10 @@ class Accounts:
             name TEXT PRIMARY KEY, salt BLOB, hash BLOB, admin INTEGER, initial INTEGER,
             library TEXT DEFAULT 'default', failures INTEGER DEFAULT 0, retry INTEGER DEFAULT 0)""")
 
+        if "nickname" not in {r[1] for r in self.db.execute("PRAGMA table_info(learners)")}:
+            with self.db:
+                self.db.execute("ALTER TABLE learners ADD COLUMN nickname TEXT NOT NULL DEFAULT ''")
+
     def create(self, name, admin=False):
         name = name.strip().casefold()
         if not re.fullmatch(r"[\w.-]{2,40}", name):
@@ -68,11 +72,31 @@ class Accounts:
         return row
 
     def call(self, token, action, data, upload=None):
-        personal = {"state","stats","switch","theme","round","answer","skip","mistakes","reference","logout"}
+        personal = {"state","stats","switch","theme","round","answer","skip","mistakes","reference","logout","nickname"}
         row = self.user(token, admin=action not in personal)
+        if action == "nickname":
+            if not isinstance(data.get("nickname"), str):
+                raise ValueError("昵称无效。")
+            nickname = data["nickname"].strip()
+            if len(nickname)>24 or re.search(r"[\x00-\x1f\x7f]",nickname):
+                raise ValueError("昵称最多 24 个字符，请使用单行文字。")
+            with self.db:
+                self.db.execute("UPDATE learners SET nickname=? WHERE name=?", (nickname,row["name"]))
+            return {"nickname":nickname}
         if action == "logout":
             self.sessions.pop(token,None)
             return {}
+        if action == "reset-password":
+            target = data["name"].strip().casefold()
+            temporary, salt = secrets.token_urlsafe(14), secrets.token_bytes(16)
+            with self.db:
+                changed = self.db.execute(
+                    "UPDATE learners SET salt=?, hash=?, initial=1, failures=0, retry=0 WHERE name=? AND admin=0",
+                    (salt, password_hash(temporary, salt), target))
+                if not changed.rowcount:
+                    raise ValueError("找不到可重置的学员账号。")
+            self.sessions = {k:v for k,v in self.sessions.items() if v[0] != target}
+            return {"name":target, "temporary":temporary}
         if action == "invite":
             return self.create(data["name"])
         s = self.app.store
@@ -85,5 +109,5 @@ class Accounts:
             with self.db:
                 self.db.execute("UPDATE learners SET library=? WHERE name=?", (s.active_library,s.owner))
         if "libraries" in result:
-            result.update(shared=True,admin=bool(row["admin"]),username=s.owner)
+            result.update(shared=True,admin=bool(row["admin"]),username=s.owner,nickname=row["nickname"])
         return result
