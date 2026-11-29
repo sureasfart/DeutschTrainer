@@ -18,16 +18,22 @@ jobs:
         working-directory: cloud
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Test accounts and grading
-        working-directory: .
-        run: python -m unittest discover -s tests
       - run: npm ci
+      - name: Test the Worker with a disposable local D1 database
+        run: |
+          state="$RUNNER_TEMP/study-test"
+          seed="$RUNNER_TEMP/test-admin.sql"
+          export TRAINER_TEST_PASSWORD="$(node bootstrap.mjs "$seed" admin)"
+          npx --no-install wrangler d1 migrations apply deutschtrainer-study --local --persist-to "$state"
+          npx --no-install wrangler d1 execute deutschtrainer-study --local --persist-to "$state" --file "$seed"
+          ./node_modules/.bin/wrangler dev --local --persist-to "$state" --port 8787 > "$RUNNER_TEMP/worker.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --silent --show-error --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/login.html -o /dev/null
+          node test-worker.mjs
       - name: Validate Worker bundle
         run: npx --no-install wrangler deploy --dry-run
       - name: Publish database migrations, Worker and both Pages entries
