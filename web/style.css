@@ -19,3 +19,5 @@ dialog{background:var(--sheet);color:var(--text);border:1px solid var(--border);
 
 .login{display:grid;grid-template-columns:1fr;align-items:center;min-height:100dvh}.login main{max-width:460px}.login .primary{margin-top:12px;width:100%}.practice-actions{display:flex;justify-content:flex-end;gap:8px;background:var(--sheet);padding:8px 0}.practice-actions button{min-height:44px}@media(max-width:620px){.practice-actions{position:sticky;bottom:0}.practice-actions button{flex:1}}
 .creditlink{color:#c7d8c4;font-size:12px;padding:5px 12px}
+.password-box{position:relative}.password-box input{min-height:46px;padding-right:50px}.password-box input::-ms-reveal{display:none}
+.eye{position:absolute;right:1px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:10px;border:0;background:transparent;color:var(--sub);display:grid;place-items:center}.eye svg{width:21px;height:21px}.eye .slash{display:none}.eye[aria-pressed=true] .slash{display:block}
