@@ -61,7 +61,7 @@ function api(key, data = {}) {
 function applyState(next) {
   state = next;
   const admin = !state.shared || state.admin;
-  $("create").hidden = !admin;
+  $("create").hidden = !admin || state.cloud;
   document.querySelector('[data-page="library"]').hidden = !admin;
   $("invite").hidden = !(state.shared && state.admin);
   if (state.shared) $("quit").textContent = "退出登录 · " + state.username;
@@ -279,7 +279,8 @@ async function library(rev) {
   const filter = select([["","全部类型"],...Object.entries(state.categories)],cardCategory,v => {cardCategory=v;offset=0;return load();});
   filter.setAttribute("aria-label","筛选题目类型");
   bar.append(search,filter);
-  controls.append(button("新增词条",() => editCard(),"primary"),fileButton("导入 CSV","csv",previewCsv));
+  controls.append(button("新增词条",() => editCard(),"primary"));
+  if (!state.cloud) controls.append(fileButton("导入 CSV","csv",previewCsv));
   if (state.library !== "default") controls.append(button("删除当前词库", () => {
     const name = $("libraries").selectedOptions[0].text;
     modal("删除词库",[el("p","将永久删除「" + name + "」及其答题记录和错题。")],async () => {
@@ -324,7 +325,7 @@ async function reference(rev) {
   const bar = el("div",undefined,"bar"), pdfs = el("div",undefined,"pdfs"), output = el("div");
   const search = input("","search"); search.placeholder = "在本表中查找";search.setAttribute("aria-label","检索速查表");
   bar.append(search);
-  if (!state.shared || state.admin) bar.append(fileButton("导入 PDF","pdf",async file => {
+  if (!state.cloud && (!state.shared || state.admin)) bar.append(fileButton("导入 PDF","pdf",async file => {
     await upload("pdf",file,section); if (rev === revision) await render();
   }));
   for (const [digest,name] of data.books) {

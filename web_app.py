@@ -22,7 +22,7 @@ from web_service import WebService
 
 
 ASSETS = Path(__file__).resolve().parent / "web"
-FILES = {"/login": ("login.html","text/html; charset=utf-8"), "/login.js": ("login.js","text/javascript"), "/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
+FILES = {"/credits.txt": ("credits.txt","text/plain; charset=utf-8"), "/login": ("login.html","text/html; charset=utf-8"), "/login.js": ("login.js","text/javascript"), "/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
          "/style.css": ("style.css", "text/css"), "/icon.svg": ("icon.svg", "image/svg+xml")}
 PORT = 41763
 

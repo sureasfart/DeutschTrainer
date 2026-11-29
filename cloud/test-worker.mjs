@@ -1,0 +1,40 @@
+// Run only against a local Wrangler instance and a disposable local D1 database.
+import assert from "node:assert/strict";
+import {randomUUID} from "node:crypto";
+const origin="http://127.0.0.1:8787";
+async function api(op,data={},cookie=""){
+ const res=await fetch(origin+"/api/"+op,{method:"POST",headers:{Origin:origin,"X-Trainer":"web","Content-Type":"application/json",Cookie:cookie},body:JSON.stringify(data)});
+ return {status:res.status,data:await res.json(),cookie:res.headers.get("set-cookie")?.split(";")[0]};
+}
+const temp=process.env.TRAINER_TEST_PASSWORD;
+assert(temp,"Missing temporary local admin password");
+const pass=randomUUID();
+const admin=(await api("login",{name:"admin",password:temp,new:pass})).cookie;
+assert(admin);
+const users=[];
+for(let i=0;i<2;i++){
+ const {data:inv}=await api("invite",{name:"student"+i},admin);
+ users.push((await api("login",{name:inv.name,password:inv.temporary,new:randomUUID()})).cookie);
+}
+const [a,b]=users;
+const {data:s}=await api("state",{},a);
+assert.equal(s.admin,false);
+assert.equal((await api("cards",{},admin)).data.count,1077);
+assert.equal((await api("cards",{},a)).status,403);
+assert.equal((await api("stats")).status,401);
+const run=(await api("round",{filters:{...s.filters,category:"名词",noun_mode:"只填冠词"}},a)).data;
+assert.equal((await api("skip",{round:run.round,index:0},b)).status,400);
+const skip=await api("skip",{round:run.round,index:0},a);
+assert.equal(skip.data.next.index,1);
+assert.equal(skip.data.stats.today,0);
+const answer={round:run.round,index:1,response:"wrong"};
+for(let i=0;i<2;i++) assert.equal((await api("answer",answer,a)).data.stats.today,1);
+assert.equal((await api("mistakes",{},b)).data.length,0);
+const [wrong]=(await api("mistakes",{},a)).data;
+const review=(await api("round",{review:[wrong.id,wrong.direction]},a)).data;
+const ok=await api("answer",{round:review.round,index:0,response:wrong.answer.toUpperCase()},a);
+assert.equal(ok.data.correct,true);assert.equal(ok.data.stats.pending,0);
+assert.equal((await api("reference",{section:s.sections[0]},a)).data.table.length,2);
+assert.equal((await fetch(origin+"/login")).status,200);
+assert.match(await (await fetch(origin)).text(),/词汇练习/);
+console.log("PASS: assets, login, roles, 1077 cards, independent accounts, skip, retry, case-insensitive review, references");

@@ -1,0 +1,8 @@
+{
+  "name": "deutschtrainer-study",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "assets": { "directory": "../web", "binding": "ASSETS", "run_worker_first": ["/api/*", "/upload"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "deutschtrainer-study", "database_id": "8f3db1d6-babb-4bdf-b5e8-5d51108818c2", "migrations_dir": "migrations" }]
+}

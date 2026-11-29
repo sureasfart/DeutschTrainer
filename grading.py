@@ -23,8 +23,5 @@ def noun_mode(card):
 
 
 def grade(answer, accepted, direction):
-    value = normalized(answer)
-    allowed = [normalized(a) for a in accepted]
-    if direction == "de-en":
-        return value.casefold() in [a.casefold() for a in allowed]
-    return value in allowed
+    value = normalized(answer).casefold()
+    return any(value == normalized(candidate).casefold() for candidate in accepted)

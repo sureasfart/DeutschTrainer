@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  },
+  "name": "sureasfart-study"
+}
