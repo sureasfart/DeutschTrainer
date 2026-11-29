@@ -453,6 +453,22 @@ class DesktopFlow(unittest.TestCase):
         self.assertFalse(self.app.reference.books)
         self.assertTrue(source.is_file())
 
+    def test_reference_scrollbar_reaches_last_column(self):
+        self.root.deiconify()
+        self.root.geometry("825x620")
+        self.app.show_reference()
+        ref = self.app.reference
+        for title in REFERENCE:
+            with self.subTest(section=title):
+                ref.show(title)
+                self.root.update()
+                scrollbar = next(w for w in ref.tree.master.winfo_children()
+                                 if isinstance(w, ttk.Scrollbar) and str(w.cget("orient")) == "horizontal")
+                self.drag_scrollbar_right(ref.tree, scrollbar)
+                ref.query.set("unlikely-lookup-string")
+                self.root.update()
+                self.assertEqual(ref.tree.xview()[0], 0)
+
     def test_library_and_reference_search(self):
         self.app.show_library()
         library = self.app.library

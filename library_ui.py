@@ -204,7 +204,8 @@ class Reference:
             child.destroy()
         headings, _ = REFERENCE[title]
         self.headings = headings
-        self.tree = table(self.body, headings, [max(85, 690 // len(headings))] * len(headings))
+        self.tree = table(self.body, headings, [max(85, 690 // len(headings))] * len(headings),
+                          fit_page_contents=True)
         self.tree.bind("<<TreeviewSelect>>", self.describe)
         self.query.set("")
         self.load_books()
@@ -270,6 +271,8 @@ class Reference:
         for row in REFERENCE[self.active][1]:
             if term in " ".join(row).casefold():
                 self.tree.insert("", "end", values=row)
+        ui.fit_table_columns(self.tree)
+        self.tree.xview_moveto(0)
         rows = self.tree.get_children()
         if rows:
             self.tree.selection_set(rows[0])
