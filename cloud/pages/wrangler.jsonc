@@ -1,5 +1,5 @@
 {
-  "name": "sureasfart-study",
+  "name": "deutschtrainer",
   "compatibility_date": "2026-05-01",
   "pages_build_output_dir": "../../web",
   "services": [{ "binding": "STUDY", "service": "deutschtrainer-study" }]

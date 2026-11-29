@@ -19,4 +19,4 @@
 
 ## 手机备用入口
 
-Web 版同时使用 https://sureasfart-study.pages.dev/login 和 https://deutschtrainer-study.sureasfart.workers.dev/login 。Pages 发布相同的 web 静态文件，通过 STUDY 服务绑定把 /api/ 请求交给已有 Worker。两者共用账号和学习记录，登录 Cookie 按域名独立保存。更新前端后，在 cloud/pages 目录运行 npx wrangler pages deploy --branch web 以同步静态文件。
+手机首选 https://deutschtrainer.pages.dev/login 。旧入口 https://sureasfart-study.pages.dev/login 继续可用。两个 Pages 项目通过 STUDY 服务绑定访问 deutschtrainer-study Worker，共用 D1 数据。更换 Worker 服务名称时需更新绑定。更新前端后，在 cloud/pages 目录执行 npx wrangler pages deploy --branch web，再执行 npx wrangler pages deploy --project-name sureasfart-study --branch web 以同步旧入口。
