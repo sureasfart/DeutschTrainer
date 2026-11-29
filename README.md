@@ -8,7 +8,7 @@
 
 在 [Releases](https://github.com/sureasfart/DeutschTrainer-Web/releases) 下载桌面版 `DeutschTrainer-windows-x64.zip`，完整解压后双击 `DeutschTrainer.exe`。无需安装 Python。更新前先关闭旧窗口，再解压并启动新版。词库、答题记录和 PDF 保存在程序目录之外，可继续使用。
 
-发布时从桌面版 main 推送新的版本标签，例如 `v0.2.1`。GitHub Actions 会测试桌面交互、打包 Windows x64 程序、验证可执行文件，再上传 ZIP 到该版本的 Release。上游作者及数据许可见 [致谢](CREDITS.md)。
+上游作者及数据许可见 [致谢](CREDITS.md)。
 
 ## 运行
 
