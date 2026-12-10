@@ -19,7 +19,16 @@ for(let i=0;i<2;i++){
 const [a,b]=users;
 const {data:s}=await api("state",{},a);
 assert.equal(s.admin,false);
-assert.equal((await api("cards",{},admin)).data.count,1077);
+assert.equal((await api("cards",{},admin)).data.count,6990);
+for (const [level,expected] of [["A1",36],["A2",36],["B1",41],["B2",36]]) {
+ const translation=(await api("round",{filters:{...s.filters,level,direction:"德语 → 英语"}},a)).data;
+ assert.equal(translation.total,expected);
+ assert.ok(translation.question.options.length && translation.question.options.every(text=>text.trim()));
+ const forms=(await api("round",{filters:{...s.filters,level,category:"名词",direction:"德语词形",noun_mode:"只填复数"}},a)).data;
+ assert.equal(forms.total,100);
+ assert.equal(forms.question.prompt,"只填主格复数名词。");
+ assert.ok(forms.question.cue.trim());
+}
 assert.equal((await api("cards",{},a)).status,403);
 assert.equal((await api("stats")).status,401);
 const run=(await api("round",{filters:{...s.filters,category:"名词",noun_mode:"只填冠词"}},a)).data;
@@ -48,4 +57,4 @@ assert.equal((await api("state",{},restored)).data.nickname,"小林");
 assert.equal((await api("stats",{},restored)).data.today,ok.data.stats.today);
 assert.equal((await fetch(origin+"/login")).status,200);
 assert.match(await (await fetch(origin)).text(),/词汇练习/);
-console.log("PASS: assets, login, roles, 1077 cards, independent accounts, skip, retry, case-insensitive review, references");
+console.log("PASS: assets, login, roles, course size, CEFR filters, noun forms, independent accounts, skip, retry, case-insensitive review, references");

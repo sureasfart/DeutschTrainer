@@ -37,3 +37,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Wordhoard v0.1.0 (natema) · https://github.com/natema/wordhoard/releases/tag/v0.1.0
+词间提取德语 A1 至 B2 估计等级，保留源数据，并为部分词条另写英文释义。名词练习合并大小写并与 german-nouns 核对冠词与复数。筛选表及改编数据按 CC BY-SA 4.0 分享。https://creativecommons.org/licenses/by-sa/4.0/
+来源包括 Wiktionary 编者、Gregor Weichbrodt 与 german-nouns 贡献者、Tatu Ylönen 的 wiktextract 与 kaikki.org、OpenSubtitles、Hermit Dave 的 FrequencyWords 及 spaCy。上游署名说明：https://github.com/natema/wordhoard/blob/v0.1.0/NOTICE.md

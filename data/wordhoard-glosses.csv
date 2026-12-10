@@ -1,0 +1,150 @@
+level,pos,lemma,english
+B1,VERB,verschwinden,to disappear
+B1,VERB,verlassen,to leave a place or person
+B1,VERB,versprechen,to promise
+B1,VERB,vertrauen,to trust
+B1,VERB,funktionieren,to function or work properly
+B1,VERB,geschehen,to happen
+B1,VERB,erledigen,to get a task done
+B1,VERB,entscheiden,to decide
+B1,VERB,behalten,to keep or retain
+B1,VERB,erkennen,to recognize
+B1,VERB,herausfinden,to find out
+B1,VERB,nachdenken,to think something over
+B1,VERB,verbringen,to spend time
+B1,VERB,beweisen,to prove
+B1,VERB,verzeihen,to forgive
+B1,VERB,schützen,to protect
+B1,VERB,überprüfen,to check or verify
+B1,ADJ,ständig,constant or continual
+B1,ADJ,verantwortlich,responsible
+B1,ADJ,ähnlich,similar
+B1,ADJ,persönlich,personal
+B1,ADJ,merkwürdig,strange or peculiar
+B1,ADJ,dankbar,grateful
+B1,ADJ,peinlich,embarrassing
+B1,ADJ,vernünftig,sensible or reasonable
+B1,ADJ,öffentlich,public
+B1,ADJ,erfolgreich,successful
+B1,ADJ,angenehm,pleasant
+B1,ADJ,üblich,usual or customary
+B1,ADJ,wertvoll,valuable
+B1,NOUN,Entscheidung,decision
+B1,NOUN,Gefühl,feeling
+B1,NOUN,Beweis,proof or piece of evidence
+B1,NOUN,Zukunft,future
+B1,NOUN,Beziehung,relationship
+B1,NOUN,Möglichkeit,possibility
+B1,NOUN,Gefahr,danger
+B1,NOUN,Verbindung,connection
+B1,NOUN,Richtung,direction
+B1,NOUN,Erinnerung,memory or recollection
+B1,NOUN,Hoffnung,hope
+B2,VERB,verdoppeln,to double a quantity
+B2,VERB,dulden,to tolerate
+B2,VERB,errichten,to erect a structure
+B2,VERB,aufklären,to clarify or explain
+B2,VERB,einreichen,to submit a document
+B2,VERB,hinzufügen,to add something
+B2,VERB,fortschreiten,to progress
+B2,VERB,zurücktreten,to resign from a position
+B2,VERB,zitieren,to quote
+B2,VERB,beneiden,to envy someone
+B2,VERB,verarbeiten,to process material or information
+B2,VERB,aufsuchen,to seek out or visit
+B2,ADJ,heiter,cheerful or lighthearted
+B2,ADJ,verfügbar,available
+B2,ADJ,anwesend,present or in attendance
+B2,ADJ,ernsthaft,serious or earnest
+B2,ADJ,neidisch,envious
+B2,ADJ,hervorragend,outstanding
+B2,ADJ,unerträglich,unbearable
+B2,ADJ,örtlich,local
+B2,ADJ,sorgfältig,careful or thorough
+B2,ADJ,diskret,discreet
+B2,ADJ,einzigartig,unique
+B2,ADJ,rechtmäßig,lawful
+B2,ADJ,geduldig,patient
+B2,NOUN,Genehmigung,permit or official approval
+B2,NOUN,Reichweite,range or reach
+B2,NOUN,Datenbank,database
+B2,NOUN,Ablenkung,distraction
+B2,NOUN,Vorbild,role model
+B2,NOUN,Bestellung,order for goods
+B2,NOUN,Anhörung,formal hearing
+B2,NOUN,Privatsphäre,privacy
+B2,NOUN,Aktie,share of stock
+B2,NOUN,Begegnung,encounter
+B2,NOUN,Zeitverschwendung,waste of time
+A1,VERB,sagen,to say
+A1,VERB,fragen,to ask a question
+A1,VERB,verstehen,to understand
+A1,VERB,warten,to wait
+A1,VERB,arbeiten,to work
+A1,VERB,holen,to fetch
+A1,VERB,spielen,to play
+A1,VERB,suchen,to search for
+A1,VERB,lernen,to learn
+A1,VERB,kaufen,to buy
+A1,VERB,anrufen,to call by telephone
+A1,VERB,lachen,to laugh
+A1,VERB,bezahlen,to pay for something
+A1,VERB,wohnen,to reside
+A1,ADJ,klein,small
+A1,ADJ,groß,big or tall
+A1,ADJ,neu,new
+A1,ADJ,alt,old
+A1,ADJ,wichtig,important
+A1,ADJ,spät,late
+A1,ADJ,glücklich,happy
+A1,ADJ,möglich,possible
+A1,ADJ,schnell,fast
+A1,ADJ,teuer,expensive
+A1,ADJ,langsam,slow
+A1,ADJ,pünktlich,punctual
+A1,NOUN,Vater,father
+A1,NOUN,Mutter,mother
+A1,NOUN,Tag,day
+A1,NOUN,Nacht,night
+A1,NOUN,Familie,family
+A1,NOUN,Stunde,hour
+A1,NOUN,Woche,week
+A1,NOUN,Minute,minute
+A1,NOUN,Monat,month
+A1,NOUN,Tochter,daughter
+A2,VERB,versuchen,to try
+A2,VERB,vergessen,to forget
+A2,VERB,zeigen,to show
+A2,VERB,verlieren,to lose
+A2,VERB,hoffen,to hope
+A2,VERB,ändern,to change something
+A2,VERB,aufhören,to stop doing something
+A2,VERB,erreichen,to reach a destination or goal
+A2,VERB,stören,to disturb
+A2,VERB,verpassen,to miss a train or opportunity
+A2,VERB,wählen,to choose or elect
+A2,VERB,planen,to plan
+A2,VERB,vorbereiten,to prepare something
+A2,VERB,zuhören,to listen attentively
+A2,ADJ,gefährlich,dangerous
+A2,ADJ,schwierig,difficult
+A2,ADJ,gesund,healthy
+A2,ADJ,klug,clever or wise
+A2,ADJ,nervös,nervous
+A2,ADJ,schwach,weak
+A2,ADJ,langweilig,boring
+A2,ADJ,freundlich,friendly
+A2,ADJ,verschieden,different
+A2,ADJ,spannend,exciting or suspenseful
+A2,ADJ,schmutzig,dirty
+A2,ADJ,nützlich,useful
+A2,NOUN,Idee,idea
+A2,NOUN,Gesicht,face
+A2,NOUN,Büro,office
+A2,NOUN,Krankenhaus,hospital
+A2,NOUN,Nachricht,message
+A2,NOUN,Meinung,opinion
+A2,NOUN,Ziel,goal or destination
+A2,NOUN,Unfall,accident
+A2,NOUN,Erfahrung,experience
+A2,NOUN,Unterschied,difference

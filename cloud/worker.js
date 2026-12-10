@@ -1,9 +1,9 @@
 import resources from "./reference.json";
 import {digest,login,passwordHash,reject,secret} from "./auth.mjs";
 
-const categories={noun:"名词",verb:"动词",prep:"介词",phrase:"固定搭配"};
-const directions={"en-de":"英语 → 德语","de-en":"德语 → 英语"};
-const options={...resources.filters,direction:Object.values(directions)};
+const categories={noun:"名词",verb:"动词",prep:"介词",phrase:"固定搭配",adj:"形容词"};
+const directions={"en-de":"英语 → 德语","de-en":"德语 → 英语","de-form":"德语词形"};
+const options={...resources.filters,category:["全部类型",...Object.values(categories)],direction:Object.values(directions),level:["全部等级","A1","A2","B1","B2"]};
 const defaults=Object.fromEntries(Object.entries(options).map(([k,v])=>[k,v[0]]));
 const date=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 const fold=s=>s.normalize("NFC").trim().replace(/\s+/gu," ").toLowerCase().replaceAll("ß","ss");
@@ -23,7 +23,7 @@ async function question(db,deck,index){
   if(!c)return {index,cue:"此题已移除",prompt:"请跳过此题。",options:[],kind:"词条",direction:directions[dir]};
   let cue=c.german,prompt=c.prompt,choices=[];
   if(dir==="de-en"){
-    const others=await db.prepare("SELECT DISTINCT english FROM cards WHERE category=? AND english NOT IN (SELECT english FROM cards WHERE german=?) ORDER BY random() LIMIT 2").bind(c.category,c.german).all();
+    const others=await db.prepare("SELECT DISTINCT english FROM cards WHERE category=? AND english<>'' AND english NOT IN (SELECT english FROM cards WHERE german=?) ORDER BY random() LIMIT 2").bind(c.category,c.german).all();
     if(others.results.length) choices=shuffle([c.english,...others.results.map(v=>v.english)]);
     prompt=choices.length?"请选择对应的英语释义。":"写出对应的英语释义。";
   }else cue=c.mode==="正常题型"?c.english:c.german.replace(/^(der|die|das) /u,"");
@@ -36,12 +36,15 @@ async function start(db,name,d){
     if(d.review!=="all")rows=rows.filter(c=>c.id===d.review[0]&&c.direction===d.review[1]);
     deck=rows.map(c=>[c.id,c.direction]);
   }else{
-    const f=d.filters;
+    const f={level:defaults.level,...d.filters};
     if(!f||Object.keys(options).some(k=>!options[k].includes(f[k])))reject("练习条件无效。");
-    const dir=f.direction===directions["de-en"]?"de-en":"en-de";
+    const dir=Object.keys(directions).find(k=>directions[k]===f.direction);
     const where=[],params=[];
+    if(dir==="de-form")where.push("category='noun' AND mode IN ('只填冠词','只填复数')");
+    else where.push("english<>''");
+    if(f.level!==defaults.level){where.push("id IN (SELECT card FROM card_levels WHERE level=?)");params.push(f.level);}
     if(f.category!==defaults.category){where.push("category=?");params.push(Object.keys(categories).find(k=>categories[k]===f.category));}
-    if(dir==="en-de"&&f.category==="名词"&&f.noun_mode!==defaults.noun_mode){where.push("mode=?");params.push(f.noun_mode);}
+    if(dir!=="de-en"&&f.category==="名词"&&f.noun_mode!==defaults.noun_mode){where.push("mode=?");params.push(f.noun_mode);}
     if(dir==="en-de"&&f.category==="动词")for(const k of ["tense","person"])if(f[k]!==defaults[k]){where.push(k+"=?");params.push(f[k]);}
     let sql="SELECT min(id) id FROM cards"+(where.length?" WHERE "+where.join(" AND "):"")+" GROUP BY "+(dir==="de-en"?"german,english":"id")+" ORDER BY random() LIMIT 100";
     deck=(await db.prepare(sql).bind(...params).all()).results.map(c=>[c.id,dir]);
@@ -125,10 +128,11 @@ async function handle(req,env){
   }
   if(op==="save-card"){
     const c=d.card;
-    if(!Object.hasOwn(categories,c.category)||!c.english?.trim()||!c.german?.trim())reject("请填写词条及释义。");
+    if(!Object.hasOwn(categories,c.category)||!c.german?.trim())reject("请填写德语词条。");
     const id=c.id||crypto.randomUUID(),answer=c.answer||c.german;
     const mode=c.category!=="noun"?"正常题型":id.endsWith(".article")||["der","die","das"].includes(answer)?"只填冠词":id.endsWith(".bareplural")||c.prompt?.includes("只填复数")?"只填复数":"正常题型";
-    await db.prepare("INSERT INTO cards VALUES(?,?,?,?,?,?,'','',?) ON CONFLICT(id) DO UPDATE SET category=excluded.category,english=excluded.english,german=excluded.german,prompt=excluded.prompt,answer=excluded.answer,mode=excluded.mode").bind(id,c.category,c.english,c.german,c.prompt||"",answer,mode).run();
+    if(!c.english?.trim() && mode==="正常题型")reject("请填写英语释义。");
+    await db.prepare("INSERT INTO cards VALUES(?,?,?,?,?,?,'','',?) ON CONFLICT(id) DO UPDATE SET category=excluded.category,english=excluded.english,german=excluded.german,prompt=excluded.prompt,answer=excluded.answer,mode=excluded.mode").bind(id,c.category,c.english||"",c.german,c.prompt||"",answer,mode).run();
     return response({id});
   }
   if(op==="delete-card"){await db.prepare("DELETE FROM cards WHERE id=?").bind(d.id).run();return response({});}
