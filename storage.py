@@ -13,7 +13,7 @@ import anki_csv
 
 FIELDS = ("id", "category", "english", "german", "prompt", "answer")
 REQUIRED = ("category", "english", "german")
-CATEGORIES = {"noun", "verb", "prep", "phrase"}
+CATEGORIES = {"noun", "verb", "prep", "phrase", "adj"}
 DIRECTIONS = {"en-de", "de-en", "de-form"}
 NOUN_FORMS_LIBRARY = "de-noun-forms"
 
@@ -38,7 +38,7 @@ def _normalize(values):
         if not card[field] and not form_card:
             raise ValueError(f"{field} 不能为空")
     if card["category"] not in CATEGORIES:
-        raise ValueError("category 必须是 noun、verb、prep 或 phrase")
+        raise ValueError("category 必须是 noun、verb、prep、phrase 或 adj")
     if card["answer"] and not any(part.strip() for part in card["answer"].split("|")):
         raise ValueError("多个答案之间可以用 | 分隔，请至少填写一个有效答案")
     return card
@@ -151,15 +151,33 @@ class Store:
             insert = """INSERT INTO cards(library_id,id,category,english,german,prompt,answer)
                         VALUES (?,?,?,?,?,?,?) ON CONFLICT(library_id,id) DO NOTHING"""
             self._db.executemany(insert, (("default", *row) for row in bilingual_cards))
-            title = "德语名词 · 冠词与复数"
-            name = title
-            suffix = 1
-            while self._db.execute("SELECT 1 FROM libraries WHERE name=?", (name,)).fetchone():
-                suffix += 1
-                name = f"{title}（{suffix}）"
-            self._db.execute("INSERT INTO libraries VALUES (?, ?)", (NOUN_FORMS_LIBRARY, name))
+            self._add_course_library(NOUN_FORMS_LIBRARY, "德语名词 · 冠词与复数")
             self._db.executemany(insert, ((NOUN_FORMS_LIBRARY, *row) for row in noun_forms))
             self._db.execute("INSERT INTO app_settings VALUES ('full_course_data_1','1')")
+
+    def _add_course_library(self, library_id, title):
+        name = title
+        suffix = 1
+        while self._db.execute("SELECT 1 FROM libraries WHERE name=?", (name,)).fetchone():
+            suffix += 1
+            name = f"{title}（{suffix}）"
+        self._db.execute("INSERT INTO libraries VALUES (?, ?)", (library_id, name))
+
+    def install_wordhoard(self, path):
+        """Add the four graded packs once, including on older learner databases."""
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            if self._db.execute("SELECT 1 FROM app_settings WHERE key='wordhoard_v1'").fetchone():
+                return
+            for level in ("A1", "A2", "B1", "B2"):
+                self._add_course_library("wh-" + level, level + " · Wordhoard")
+            with path.open(encoding="utf8", newline="") as source:
+                rows = csv.DictReader(source)
+                self._db.executemany("""
+                    INSERT INTO cards(library_id,id,category,english,german,prompt,answer)
+                    VALUES ('wh-' || :level,:id,:category,:english,:german,:prompt,:answer)
+                """, rows)
+            self._db.execute("INSERT INTO app_settings VALUES ('wordhoard_v1','1')")
 
     @property
     def active_library(self):

@@ -30,6 +30,34 @@ class DesktopFlow(unittest.TestCase):
         self.root.update()
         self.addCleanup(self.app.close)
 
+    def test_wordhoard_upgrade_and_practice(self):
+        store = self.app.store
+        original = store.create_library("A1 · Wordhoard")
+        card = store.save_card(dict(category="noun", english="book", german="das Buch"))
+        store.record(card, "en-de", "answer", False)
+        pack = Path(__file__).resolve().parents[1] / "data" / "wordhoard-cards.csv"
+        store.install_wordhoard(pack)
+        self.assertEqual(store.active_library, original)
+        self.assertEqual(store.stats()["pending"], 1)
+        self.app.refresh_libraries()
+        self.app.library_name.set("A1 · Wordhoard（2）")
+        self.app.switch_library()
+        practice = self.app.practice
+        practice.kind.set("形容词")
+        practice.reset()
+        self.assertEqual(practice.current["category"], "adj")
+        practice.direction.set("德语 → 英语")
+        practice.reset()
+        self.assertTrue(practice.current["english"])
+        practice.direction.set("德语词形")
+        practice.noun_mode.set("只填复数")
+        practice.reset()
+        self.assertEqual(practice.total, 100)
+        item = practice.current["id"]
+        store.delete_card(item)
+        store.install_wordhoard(pack)
+        self.assertEqual(store.card_page(None, "", 0, 1)[0], 679)
+
     def test_full_packs_noun_drill_search_and_restart(self):
         store = self.app.store
         store.install_course_data(bilingual_pack(), full_noun_cards())
@@ -110,7 +138,7 @@ class DesktopFlow(unittest.TestCase):
             reopened.close()
         reopened = open_store(self.path)
         try:
-            self.assertEqual(reopened.libraries(), [("default", "默认词库")])
+            self.assertEqual([key for key, _ in reopened.libraries()], ["default", "wh-A1", "wh-A2", "wh-B1", "wh-B2"])
         finally:
             reopened.close()
         self.assertFalse(self.callback_errors)

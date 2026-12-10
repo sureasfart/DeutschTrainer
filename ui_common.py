@@ -25,7 +25,7 @@ _PALETTES = {
 }
 globals().update(_PALETTES["light"])
 FONT = "Microsoft YaHei UI"
-CATEGORIES = {"noun": "名词", "verb": "动词", "prep": "介词", "phrase": "固定搭配"}
+CATEGORIES = {"noun": "名词", "verb": "动词", "prep": "介词", "phrase": "固定搭配", "adj": "形容词"}
 DIRECTIONS = {"en-de": "英语 → 德语", "de-en": "德语 → 英语", "de-form": "德语词形"}
 
 

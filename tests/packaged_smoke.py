@@ -43,6 +43,7 @@ def main(executable):
             try:
                 counts = dict(db.execute("SELECT library_id, count(*) FROM cards GROUP BY library_id"))
                 assert counts["default"] == 1077 and counts["de-noun-forms"] == 171442
+                assert [counts["wh-" + level] for level in ("A1", "A2", "B1", "B2")] == [680, 775, 2220, 2238]
             finally:
                 db.close()
         finally:

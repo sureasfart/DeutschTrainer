@@ -343,6 +343,7 @@ def open_store(path):
     store = Store(path, cards, expansion_parents=parents)
     try:
         store.install_course_data(bilingual_pack(), full_noun_cards())
+        store.install_wordhoard(Path(__file__).resolve().parent / "data" / "wordhoard-cards.csv")
     except Exception:
         store.close()
         raise

@@ -6,6 +6,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
     $bundle = "dist/DeutschTrainer"
     Copy-Item -LiteralPath "CREDITS.md","README.md" -Destination $bundle
+    Copy-Item -LiteralPath "wordhoard" -Destination $bundle -Recurse -Force
     New-Item -ItemType Directory -Path "$bundle/data" -Force | Out-Null
     Copy-Item -LiteralPath "data/NOUN_SOURCES.md","data/german_prepositions_LICENSE.txt" -Destination "$bundle/data"
     & $Python tests/packaged_smoke.py "$bundle/DeutschTrainer.exe"
