@@ -1,0 +1,903 @@
+level,pos,lemma,english,example
+A1,VERB,sein,to be,Ich möchte Lehrer sein.
+A1,VERB,haben,to have,Wir haben zwei Kinder.
+A1,VERB,werden,to become,Sie möchte Ärztin werden.
+A1,VERB,können,can or be able to,Wir können heute kommen.
+A1,VERB,wollen,to want to,Wir wollen nach Hause.
+A1,VERB,müssen,to have to,Wir müssen jetzt gehen.
+A1,VERB,dürfen,to be allowed to,Hier dürfen Sie parken.
+A1,VERB,sollen,to be supposed to,Wann sollen wir kommen?
+A1,VERB,mögen,to like,Meine Kinder mögen Pizza.
+A1,VERB,gehen,to go on foot,Wir gehen zu Fuß zur Schule.
+A1,VERB,kommen,to come,Wann kommen deine Eltern?
+A1,VERB,machen,to make or do,Was machen wir heute?
+A1,VERB,wissen,to know a fact,Ich möchte den Preis wissen.
+A1,VERB,sehen,to see,Kannst du das Meer sehen?
+A1,VERB,tun,to do something,Was kann ich für Sie tun?
+A1,VERB,geben,to give,Kannst du mir das Salz geben?
+A1,VERB,hören,to hear,Kannst du mich hören?
+A1,VERB,glauben,to believe,Ich kann das kaum glauben.
+A1,VERB,finden,to find,Ich kann meinen Schlüssel nicht finden.
+A1,VERB,leben,to live or be alive,Fische leben im Wasser.
+A1,VERB,brauchen,to need,Wir brauchen mehr Zeit.
+A1,VERB,nehmen,to take,Wir nehmen den Bus.
+A1,VERB,bringen,to bring,Kannst du mir Wasser bringen?
+A1,VERB,bleiben,to stay,Wir bleiben bis Montag.
+A1,VERB,stehen,to stand,Wir stehen vor der Tür.
+A1,VERB,kennen,to know a person or place,Wir kennen die Stadt gut.
+A1,VERB,helfen,to help,Kann ich dir helfen?
+A1,VERB,halten,to hold,Kannst du meine Tasche halten?
+A1,VERB,sprechen,to speak,Wir sprechen Deutsch.
+A1,VERB,gehören,to belong to,Wem gehören die Schuhe?
+A1,VERB,fahren,to travel by vehicle,Wir fahren mit dem Zug.
+A1,VERB,erzählen,to tell a story,Kannst du eine Geschichte erzählen?
+A1,VERB,bekommen,to receive,Wir bekommen oft Besuch.
+A1,VERB,essen,to eat,Was möchtest du essen?
+A1,VERB,heißen,to be called,Wie heißen Sie?
+A1,VERB,laufen,to run,Wir laufen jeden Tag fünf Kilometer.
+A1,VERB,liegen,to lie or be situated,Die Bücher liegen auf dem Tisch.
+A1,VERB,lieben,to love,Meine Eltern lieben Musik.
+A1,VERB,stellen,to put something upright,Kannst du die Flasche auf den Tisch stellen?
+A1,VERB,schlafen,to sleep,Die Kinder schlafen schon.
+A1,VERB,schreiben,to write,Ich möchte eine Karte schreiben.
+A1,VERB,trinken,to drink,Was möchten Sie trinken?
+A1,VERB,bedeuten,to mean,Was bedeuten diese Wörter?
+A1,VERB,legen,to lay something flat,Bitte das Buch auf den Tisch legen.
+A1,VERB,lesen,to read,Wir lesen jeden Abend.
+A1,VERB,sitzen,to sit,Wir sitzen am Fenster.
+A1,VERB,bitten,to ask for something,Darf ich um Hilfe bitten?
+A1,VERB,erklären,to explain,Können Sie das erklären?
+A1,VERB,benutzen,to use,Darf ich dein Handy benutzen?
+A1,VERB,verkaufen,to sell,Wir verkaufen unser Auto.
+A1,VERB,anfangen,to start doing something,Wann können wir anfangen?
+A1,VERB,schicken,to send,Kannst du mir das Foto schicken?
+A1,VERB,fliegen,to fly,Wir fliegen nach Berlin.
+A1,VERB,öffnen,to open,Bitte das Fenster öffnen.
+A1,VERB,dauern,to last,Die Ferien dauern sechs Wochen.
+A1,VERB,schließen,to close,Wir schließen um acht.
+A1,VERB,kosten,to cost,Was kosten die Äpfel?
+A1,VERB,tanzen,to dance,Wir tanzen gern.
+A1,VERB,besuchen,to visit,Wir besuchen meine Oma.
+A1,VERB,einladen,to invite,Wen möchtest du einladen?
+A1,VERB,feiern,to celebrate,Wir feiern heute Geburtstag.
+A1,VERB,mitbringen,to bring along,Soll ich Brot mitbringen?
+A1,VERB,mitnehmen,to take along,Darf ich den Hund mitnehmen?
+A1,VERB,ankommen,to arrive,Wann soll der Zug ankommen?
+A1,VERB,abholen,to pick someone up,Kannst du mich abholen?
+A1,VERB,schmecken,to taste,Die Tomaten schmecken gut.
+A1,VERB,kochen,to cook,Wir kochen zusammen.
+A1,VERB,schneiden,to cut,Kannst du das Brot schneiden?
+A1,VERB,bestellen,to order food or goods,Wir möchten jetzt bestellen.
+A1,VERB,reisen,to travel,Wir reisen gern.
+A1,VERB,wiederholen,to repeat,Können Sie das bitte wiederholen?
+A1,VERB,waschen,to wash,Ich muss meine Hände waschen.
+A1,VERB,aufstehen,to get out of bed,Ich muss früh aufstehen.
+A1,VERB,antworten,to reply,Bitte kurz antworten.
+A1,VERB,studieren,to study at university,Ich möchte Medizin studieren.
+A1,VERB,schwimmen,to swim,Kannst du schwimmen?
+A1,VERB,telefonieren,to talk on the phone,Wir telefonieren jeden Sonntag.
+A1,VERB,aussteigen,to get off a vehicle,Hier müssen wir aussteigen.
+A1,VERB,einkaufen,to go shopping,Wir gehen am Samstag einkaufen.
+A1,VERB,einsteigen,to get on a vehicle,Bitte vorne einsteigen.
+A1,VERB,abfahren,to depart by vehicle,Wann soll der Bus abfahren?
+A1,VERB,mieten,to rent from someone,Wir möchten ein Auto mieten.
+A1,VERB,frühstücken,to have breakfast,Wir frühstücken um acht.
+A1,VERB,ausfüllen,to fill in a form,Bitte das Formular ausfüllen.
+A1,VERB,buchstabieren,to spell out loud,Können Sie Ihren Namen buchstabieren?
+A1,VERB,fernsehen,to watch television,Möchtest du noch fernsehen?
+A1,VERB,unterschreiben,to sign a document,Bitte unterschreiben Sie hier.
+A1,VERB,übernachten,to stay overnight,Wir übernachten im Hotel.
+A1,ADJ,gut,good,Das Essen ist gut.
+A1,ADJ,jung,young,Mein Hund ist noch jung.
+A1,ADJ,falsch,wrong,Die Nummer ist falsch.
+A1,ADJ,richtig,correct,Deine Antwort ist richtig.
+A1,ADJ,schön,beautiful,Der Garten ist schön.
+A1,ADJ,lang,long,Die Straße ist lang.
+A1,ADJ,weit,far,Ist es noch weit?
+A1,ADJ,schlecht,bad,Das Wetter ist schlecht.
+A1,ADJ,lustig,funny,Der Film ist lustig.
+A1,ADJ,wunderbar,wonderful,Der Urlaub war wunderbar.
+A1,ADJ,hoch,high,Der Turm ist sehr hoch.
+A1,ADJ,deutsch,German,Das Wort ist deutsch.
+A1,ADJ,einfach,easy,Die Aufgabe ist einfach.
+A1,ADJ,schwer,heavy,Der Koffer ist schwer.
+A1,ADJ,kaputt,broken,Mein Fahrrad ist kaputt.
+A1,ADJ,kurz,short in length,Das Kleid ist zu kurz.
+A1,ADJ,zufrieden,satisfied,Ich bin sehr zufrieden.
+A1,ADJ,schwarz,black,Meine Schuhe sind schwarz.
+A1,ADJ,frei,free or unoccupied,Ist der Platz frei?
+A1,ADJ,ruhig,quiet or calm,Die Straße ist ruhig.
+A1,ADJ,leicht,light in weight,Die Tasche ist leicht.
+A1,ADJ,klar,clear,Das Wasser ist klar.
+A1,ADJ,billig,cheap,Das Ticket ist billig.
+A1,ADJ,günstig,good value,Der Preis ist günstig.
+A1,ADJ,leise,quiet in volume,Die Musik ist sehr leise.
+A1,ADJ,breit,wide,Wie breit ist das Bett?
+A1,ADJ,krank,ill,Ich bin heute krank.
+A1,ADJ,ledig,single or unmarried,Mein Bruder ist ledig.
+A1,ADJ,gültig,valid,Die Karte ist noch gültig.
+A1,ADJ,bekannt,well known,Das Lied ist bekannt.
+A1,ADJ,verheiratet,married,Meine Schwester ist verheiratet.
+A1,ADJ,fertig,ready or finished,Das Essen ist fertig.
+A1,ADJ,laut,loud,Der Fernseher ist zu laut.
+A1,ADJ,besetzt,occupied or taken,Der Platz ist besetzt.
+A1,ADJ,geschlossen,closed,Die Bank ist geschlossen.
+A1,ADJ,geöffnet,open for business,Der Laden ist bis acht geöffnet.
+A1,ADJ,herzlich,warm and cordial,Der Empfang war herzlich.
+A1,ADV,wie,how,Und wie geht es dir?
+A1,ADV,hier,here,Ich wohne hier.
+A1,ADV,noch,still,Ich bin noch im Büro.
+A1,ADV,nur,only,Ich habe nur einen Euro.
+A1,ADV,auch,also or too,Kommst du auch?
+A1,ADV,schon,already,Wir sind schon da.
+A1,ADV,jetzt,now,Wir gehen jetzt.
+A1,ADV,dann,then or next,"Erst essen wir, dann gehen wir."
+A1,ADV,wo,where,Und wo wohnst du?
+A1,ADV,immer,always,Ich trinke immer Tee.
+A1,ADV,warum,why,Und warum lachst du?
+A1,ADV,sehr,very,Das ist sehr schön.
+A1,ADV,vielleicht,maybe,Ich komme vielleicht morgen.
+A1,ADV,nie,never,Ich trinke nie Kaffee.
+A1,ADV,heute,today,Wir haben heute frei.
+A1,ADV,zurück,back,Ich komme gleich zurück.
+A1,ADV,morgen,tomorrow,Wir fahren morgen nach Köln.
+A1,ADV,gerade,right now,Ich koche gerade.
+A1,ADV,dort,there,Das Hotel ist dort.
+A1,ADV,zusammen,together,Wir lernen zusammen.
+A1,ADV,sofort,immediately,Bitte kommen Sie sofort.
+A1,ADV,einmal,once,Ich war einmal in Wien.
+A1,ADV,allein,alone,Sie wohnt allein.
+A1,ADV,bald,soon,Bis bald!
+A1,ADV,draußen,outside,Die Kinder spielen draußen.
+A1,ADV,woher,from where,Und woher kommst du?
+A1,ADV,oben,upstairs or at the top,Die Küche ist oben.
+A1,ADV,gestern,yesterday,Ich war gestern im Kino.
+A1,ADV,oft,often,Wir sehen uns oft.
+A1,ADV,unten,downstairs or at the bottom,Ich warte unten.
+A1,ADV,wohin,where to,Und wohin fährst du?
+A1,ADV,leider,unfortunately,Ich habe leider keine Zeit.
+A1,ADV,links,on the left,Die Post ist links.
+A1,ADV,rechts,on the right,Der Bahnhof ist rechts.
+A1,ADV,nachts,at night,Der Bus fährt auch nachts.
+A1,ADP,zu,to a person or destination,Ich gehe zu meiner Oma.
+A1,ADP,in,in or inside,Der Schlüssel ist in der Tasche.
+A1,ADP,mit,with,Ich fahre mit dem Bus.
+A1,ADP,auf,on top of,Das Glas steht auf dem Tisch.
+A1,ADP,an,at or against a surface,Das Bild hängt an der Wand.
+A1,ADP,von,from a person,Der Brief ist von meiner Mutter.
+A1,ADP,für,for,Das Geschenk ist für dich.
+A1,ADP,aus,from a place of origin,Ich komme aus China.
+A1,ADP,um,at a clock time,Der Kurs beginnt um neun Uhr.
+A1,ADP,bei,at someone's place,Ich wohne bei meinen Eltern.
+A1,ADP,nach,to a city,Wir fahren nach Hamburg.
+A1,ADP,vor,in front of,Wir warten vor der Schule.
+A1,ADP,über,above,Die Lampe hängt über dem Tisch.
+A1,ADP,ab,starting from,Der Laden ist ab Montag offen.
+A1,ADP,durch,through,Wir gehen durch den Park.
+A1,ADP,ohne,without,Ich trinke Tee ohne Zucker.
+A1,ADP,seit,since,Ich wohne seit Mai hier.
+A1,ADP,unter,under,Der Ball liegt unter dem Bett.
+A1,ADP,gegen,against,Wir spielen gegen Berlin.
+A1,ADP,zwischen,between,Das Sofa steht zwischen den Fenstern.
+A1,CONJ,und,and,Ich kaufe Brot und Milch.
+A1,CONJ,aber,but,"Das Zimmer ist klein, aber schön."
+A1,CONJ,oder,or,Möchtest du Tee oder Kaffee?
+A1,CONJ,denn,for or because (main clause),"Ich bleibe zu Hause, denn ich bin krank."
+A1,CONJ,bis,until,"Ich warte, bis du kommst."
+A1,PRON,ich,I,Heute habe ich frei.
+A1,PRON,du,you (informal singular subject),Wo wohnst du?
+A1,PRON,er,he,Heute kommt er später.
+A1,PRON,sie,she,Morgen kommt sie allein.
+A1,PRON,es,it,Wie viel kostet es?
+A1,PRON,wir,we,Heute lernen wir Deutsch.
+A1,PRON,ihr,you (informal plural subject),Wann kommt ihr?
+A1,PRON,mir,to me (dative),Hilfst du mir?
+A1,PRON,mich,me (accusative),Siehst du mich?
+A1,PRON,dir,to you (informal singular dative),Wie geht es dir?
+A1,PRON,dich,you (informal singular accusative),Ich sehe dich.
+A1,PRON,ihn,him (accusative),Kennst du ihn?
+A1,PRON,ihm,to him (dative),Ich gebe ihm das Buch.
+A1,PRON,uns,us,Sie besucht uns.
+A1,PRON,euch,you (informal plural object),Ich sehe euch.
+A1,PRON,wer,who,Und wer bist du?
+A1,PRON,was,what,Und was machst du?
+A1,PRON,man,one or people in general,Hier kann man schwimmen.
+A1,PRON,alle,everyone,Heute sind alle da.
+A1,PRON,nichts,nothing,Ich höre nichts.
+A1,DET,mein,my,Das ist mein Vater.
+A1,DET,dein,your (informal singular),Ist das dein Fahrrad?
+A1,DET,sein,his,Tom sucht sein Handy.
+A1,DET,ihr,her (possessive),Anna sucht ihr Buch.
+A1,DET,unser,our,Das ist unser Haus.
+A1,DET,euer,your (informal plural),Wo ist euer Auto?
+A1,DET,kein,no or not a,Ich habe kein Geld.
+A2,VERB,lassen,to let or allow,Wir lassen die Kinder spielen.
+A2,VERB,denken,to think,Ich muss oft an dich denken.
+A2,VERB,meinen,to mean or intend to say,Was meinen Sie damit?
+A2,VERB,reden,to talk,Können wir kurz reden?
+A2,VERB,passieren,to happen to someone,Das kann jedem passieren.
+A2,VERB,fallen,to fall,Im Herbst fallen die Blätter.
+A2,VERB,schaffen,to manage a task,Das können wir schaffen.
+A2,VERB,nennen,to name or call someone,Meine Freunde nennen mich Max.
+A2,VERB,rufen,to call out to someone,Kannst du den Kellner rufen?
+A2,VERB,tragen,to wear,Wir tragen heute Jacken.
+A2,VERB,passen,to fit,Die Schuhe passen mir gut.
+A2,VERB,wünschen,to wish,Wir wünschen dir viel Glück.
+A2,VERB,singen,to sing,Die Kinder singen ein Lied.
+A2,VERB,hängen,to hang,Die Bilder hängen im Flur.
+A2,VERB,ansehen,to look at or watch,Ich möchte mir den Film ansehen.
+A2,VERB,bauen,to build,Sie bauen ein Haus.
+A2,VERB,lügen,to tell a lie,Du sollst nicht lügen.
+A2,VERB,bestehen,to pass an exam,Ich möchte die Prüfung bestehen.
+A2,VERB,weinen,to cry,Warum musst du weinen?
+A2,VERB,merken,to notice,Die Kinder merken den Unterschied.
+A2,VERB,beenden,to bring something to an end,Wir müssen das Gespräch beenden.
+A2,VERB,teilen,to share,Wir teilen uns eine Pizza.
+A2,VERB,träumen,to dream,Manchmal träumen wir vom Meer.
+A2,VERB,aufpassen,to look after,Kannst du auf das Kind aufpassen?
+A2,VERB,ausgehen,to go out for the evening,Willst du heute ausgehen?
+A2,VERB,probieren,to taste or try a sample,Möchtest du den Käse probieren?
+A2,VERB,schenken,to give as a present,Was soll ich ihm schenken?
+A2,VERB,packen,to pack,Wir packen unsere Koffer.
+A2,VERB,untersuchen,to examine,Die Ärztin muss mich untersuchen.
+A2,VERB,kontrollieren,to check tickets or documents,Darf ich Ihren Ausweis kontrollieren?
+A2,VERB,bestätigen,to confirm,Bitte bestätigen Sie den Termin.
+A2,VERB,liefern,to deliver,Wir liefern auch am Samstag.
+A2,VERB,beibringen,to teach someone a skill,Kannst du mir das Schwimmen beibringen?
+A2,VERB,wechseln,to change or switch,Ich muss den Zug wechseln.
+A2,VERB,beantworten,to answer a question,Kannst du meine Frage beantworten?
+A2,VERB,anhalten,to stop a vehicle,Können Sie hier anhalten?
+A2,VERB,sammeln,to collect,Wir sammeln alte Münzen.
+A2,VERB,sparen,to save money,Wir sparen für ein Auto.
+A2,VERB,abschließen,to lock with a key,Bitte die Tür abschließen.
+A2,VERB,aufmachen,to open up,Kannst du die Tür aufmachen?
+A2,VERB,weitermachen,to carry on,Wir können morgen weitermachen.
+A2,VERB,übersetzen,to translate,Kannst du den Text ins Englische übersetzen?
+A2,VERB,prüfen,to examine for errors,Bitte prüfen Sie die Rechnung.
+A2,VERB,üben,to practice,Wir üben jeden Tag Deutsch.
+A2,VERB,wecken,to wake someone up,Kannst du mich um sieben wecken?
+A2,VERB,leihen,to lend,Kannst du mir zehn Euro leihen?
+A2,VERB,berichten,to report,Die Zeitungen berichten über das Spiel.
+A2,VERB,weggehen,to go away,Ich muss gleich weggehen.
+A2,VERB,trainieren,to train for a sport,Wir trainieren zweimal pro Woche.
+A2,VERB,malen,to paint a picture,Die Kinder malen ein Bild.
+A2,VERB,beschreiben,to describe,Können Sie den Weg beschreiben?
+A2,VERB,aussuchen,to pick out,Du darfst ein Geschenk aussuchen.
+A2,VERB,rechnen,to do arithmetic,Wir rechnen ohne Taschenrechner.
+A2,VERB,kündigen,to give notice on a contract,Ich möchte meinen Vertrag kündigen.
+A2,VERB,ausgeben,to spend money,Ich möchte weniger Geld ausgeben.
+A2,VERB,füllen,to fill a container,Kannst du die Flasche mit Wasser füllen?
+A2,VERB,vorbeikommen,to drop by,Kannst du morgen vorbeikommen?
+A2,VERB,einschlafen,to fall asleep,Ich kann nicht einschlafen.
+A2,VERB,ausschalten,to switch off,Bitte das Licht ausschalten.
+A2,VERB,ersetzen,to replace,Wir müssen die Batterie ersetzen.
+A2,VERB,zurückbringen,to bring back,Ich muss die Bücher zurückbringen.
+A2,VERB,eröffnen,to open a business,Sie eröffnen ein Café.
+A2,VERB,nachsehen,to look something up or check,Ich muss im Kalender nachsehen.
+A2,VERB,organisieren,to organize,Wir organisieren einen Ausflug.
+A2,VERB,herstellen,to manufacture,Die Firma kann hier Fahrräder herstellen.
+A2,VERB,aufwachsen,to grow up,Kinder sollen sicher aufwachsen.
+A2,VERB,aussprechen,to pronounce,Wie soll ich das Wort aussprechen?
+A2,VERB,zurückgeben,to give back,Kann ich die Hose zurückgeben?
+A2,VERB,einziehen,to move into a home,Wann können wir einziehen?
+A2,VERB,zeichnen,to draw,Kannst du einen Baum zeichnen?
+A2,VERB,putzen,to clean,Wir putzen die Fenster.
+A2,VERB,verschieben,to postpone,Wir müssen den Termin verschieben.
+A2,VERB,diskutieren,to discuss,Wir diskutieren über den Plan.
+A2,VERB,zusammenarbeiten,to work together,Wir möchten mit euch zusammenarbeiten.
+A2,VERB,stattfinden,to take place,Wo soll das Konzert stattfinden?
+A2,VERB,vergleichen,to compare,Wir vergleichen die Preise.
+A2,VERB,parken,to park a vehicle,Wo kann ich mein Auto parken?
+A2,VERB,fotografieren,to take photographs,Darf ich hier fotografieren?
+A2,VERB,teilnehmen,to participate,Ich möchte am Kurs teilnehmen.
+A2,VERB,backen,to bake,Wir backen einen Kuchen.
+A2,VERB,reservieren,to reserve a table,Ich möchte einen Tisch reservieren.
+A2,VERB,aufräumen,to tidy up,Ich muss mein Zimmer aufräumen.
+A2,VERB,buchen,to book a trip or room,Wir buchen ein Hotelzimmer.
+A2,VERB,vereinbaren,to arrange an appointment,Können wir einen Termin vereinbaren?
+A2,VERB,einpacken,to wrap or pack up,Bitte das Geschenk einpacken.
+A2,VERB,notieren,to jot down,Darf ich Ihre Nummer notieren?
+A2,VERB,zumachen,to shut,Kannst du das Fenster zumachen?
+A2,VERB,auspacken,to unpack,Ich muss den Koffer auspacken.
+A2,VERB,beraten,to advise,Wir beraten Sie gern.
+A2,VERB,speichern,to save a file,Bitte die Datei speichern.
+A2,VERB,renovieren,to renovate,Wir renovieren unsere Wohnung.
+A2,VERB,begründen,to give reasons for,Bitte begründen Sie Ihre Antwort.
+A2,VERB,verreisen,to go away on a trip,Wir verreisen im Juli.
+A2,VERB,braten,to fry in a pan,Wir braten die Kartoffeln in Öl.
+A2,ADJ,nett,nice or kind,Die Nachbarn sind nett.
+A2,ADJ,stark,strong,Der Kaffee ist sehr stark.
+A2,ADJ,froh,glad,"Ich bin froh, dass du da bist."
+A2,ADJ,echt,genuine,Ist das Gold echt?
+A2,ADJ,komisch,odd or strange,Das klingt komisch.
+A2,ADJ,schlimm,bad or serious,Der Unfall war schlimm.
+A2,ADJ,süß,sweet,Der Kuchen ist zu süß.
+A2,ADJ,heiß,hot,Die Suppe ist heiß.
+A2,ADJ,hart,hard to the touch,Das Brot ist hart.
+A2,ADJ,wahr,true,Ist die Geschichte wahr?
+A2,ADJ,warm,warm,Heute ist es warm.
+A2,ADJ,sicher,safe,Der Weg ist sicher.
+A2,ADJ,tief,deep,Wie tief ist der See?
+A2,ADJ,rot,red,Die Ampel ist rot.
+A2,ADJ,interessant,interesting,Der Vortrag war interessant.
+A2,ADJ,voll,full,Der Bus ist voll.
+A2,ADJ,privat,private,Das ist privat.
+A2,ADJ,weiß,white,Der Schnee ist weiß.
+A2,ADJ,frisch,fresh,Das Brot ist frisch.
+A2,ADJ,kalt,cold,Meine Hände sind kalt.
+A2,ADJ,genau,precise,Die Uhr ist sehr genau.
+A2,ADJ,traurig,sad,Warum bist du traurig?
+A2,ADJ,offen,open,Die Tür ist offen.
+A2,ADJ,unbekannt,unknown,Die Ursache ist unbekannt.
+A2,ADJ,typisch,typical,Das ist typisch für die Region.
+A2,ADJ,trocken,dry,Die Wäsche ist trocken.
+A2,ADJ,notwendig,necessary,Ein Pass ist notwendig.
+A2,ADJ,dünn,thin,Das Papier ist dünn.
+A2,ADJ,modern,modern,Die Küche ist modern.
+A2,ADJ,scharf,spicy,Die Soße ist scharf.
+A2,ADJ,sauber,clean,Das Bad ist sauber.
+A2,ADJ,früh,early,Es ist noch früh.
+A2,ADJ,aktuell,current or up to date,Die Angaben sind aktuell.
+A2,ADJ,weich,soft,Das Kissen ist weich.
+A2,ADJ,dringend,urgent,Die Reparatur ist dringend.
+A2,ADJ,berühmt,famous,Die Sängerin ist berühmt.
+A2,ADJ,dunkel,dark,Im Keller ist es dunkel.
+A2,ADJ,schriftlich,in writing,Die Prüfung ist schriftlich.
+A2,ADJ,leer,empty,Die Flasche ist leer.
+A2,ADJ,kostenlos,free of charge,Der Eintritt ist kostenlos.
+A2,ADJ,bunt,colorful,Die Häuser sind bunt.
+A2,ADJ,vorsichtig,careful or cautious,Sei bitte vorsichtig!
+A2,ADJ,eng,tight or narrow,Die Hose ist zu eng.
+A2,ADJ,sauer,sour,Die Zitrone ist sauer.
+A2,ADJ,praktisch,practical,Die Tasche ist praktisch.
+A2,ADJ,beliebt,popular,Der Park ist sehr beliebt.
+A2,ADJ,bequem,comfortable,Der Stuhl ist bequem.
+A2,ADJ,sonnig,sunny,Morgen wird es sonnig.
+A2,ADJ,streng,strict,Unser Lehrer ist streng.
+A2,ADJ,fleißig,hardworking,Die Schülerin ist fleißig.
+A2,ADJ,kühl,cool in temperature,Der Abend ist kühl.
+A2,ADJ,rund,round,Der Tisch ist rund.
+A2,ADJ,wach,awake,Bist du noch wach?
+A2,ADJ,preiswert,inexpensive,Das Hotel ist preiswert.
+A2,ADV,wieder,again,Wir kommen morgen wieder.
+A2,ADV,wirklich,really,Ist das wirklich wahr?
+A2,ADV,natürlich,of course,Das geht natürlich auch.
+A2,ADV,erst,only as late as,Der Zug kommt erst um zehn.
+A2,ADV,sonst,otherwise,"Beeil dich, sonst kommst du zu spät."
+A2,ADV,gern,gladly or with pleasure,Ich lese gern.
+A2,ADV,eigentlich,actually,Wo wohnst du eigentlich?
+A2,ADV,fast,almost,Es ist fast acht.
+A2,ADV,vorbei,past or over,Der Sommer ist vorbei.
+A2,ADV,sogar,even,Heute arbeitet sogar der Chef mit.
+A2,ADV,endlich,finally,Der Bus ist endlich da.
+A2,ADV,anders,differently,Ich mache das anders.
+A2,ADV,deshalb,therefore,"Es regnet, deshalb bleibe ich hier."
+A2,ADV,manchmal,sometimes,Wir gehen manchmal ins Kino.
+A2,ADV,zuerst,first of all,Was machen wir zuerst?
+A2,ADV,wahrscheinlich,probably,Sie kommt wahrscheinlich später.
+A2,ADV,überall,everywhere,Ich habe überall gesucht.
+A2,ADV,damals,back then,Wir waren damals noch Kinder.
+A2,ADV,außerdem,in addition,Wir brauchen außerdem Milch.
+A2,ADV,vorher,beforehand,Ruf mich bitte vorher an.
+A2,ADV,plötzlich,suddenly,Es wurde plötzlich dunkel.
+A2,ADV,hoffentlich,hopefully,Er kommt hoffentlich bald.
+A2,ADV,unbedingt,definitely or without fail,Du musst unbedingt kommen.
+A2,ADV,drinnen,indoors,Wir bleiben heute drinnen.
+A2,ADV,vorwärts,forward,Der Zug fährt langsam vorwärts.
+A2,ADV,morgens,in the mornings,Ich trinke morgens Tee.
+A2,ADV,mindestens,at least (minimum amount),Wir brauchen mindestens drei Stühle.
+A2,ADV,zweimal,twice,Ich war zweimal in Berlin.
+A2,ADV,woanders,somewhere else,Wir essen heute woanders.
+A2,ADV,zuletzt,last in a sequence,Sie kam zuletzt an.
+A2,ADV,abends,in the evenings,Ich lese abends oft.
+A2,ADV,heutzutage,nowadays,Fast alle haben heutzutage ein Handy.
+A2,ADV,momentan,at the moment,Ich bin momentan im Urlaub.
+A2,ADV,meistens,most of the time,Ich fahre meistens mit dem Rad.
+A2,ADV,stattdessen,instead,Wir nehmen stattdessen den Bus.
+A2,ADV,täglich,daily,Der Bus fährt täglich.
+A2,ADV,nebenan,next door,Meine Tante wohnt nebenan.
+A2,ADV,geradeaus,straight ahead,Gehen Sie immer geradeaus.
+A2,ADV,übermorgen,the day after tomorrow,Wir sehen uns übermorgen.
+A2,ADV,vorgestern,the day before yesterday,Sie war vorgestern hier.
+A2,ADP,als,as in a professional role,Sie arbeitet als Ärztin.
+A2,ADP,wegen,because of,Wir bleiben wegen des Regens zu Hause.
+A2,ADP,hinter,behind,Der Garten liegt hinter dem Haus.
+A2,ADP,außer,except for,Alle außer mir waren da.
+A2,ADP,neben,next to,Sie sitzt neben mir.
+A2,ADP,gegenüber,opposite or facing,Die Post liegt gegenüber dem Bahnhof.
+A2,ADP,pro,per,Wir zahlen zehn Euro pro Person.
+A2,ADP,außerhalb,outside of,Sie wohnen außerhalb der Stadt.
+A2,ADP,aufgrund,on the basis of,Die Auswahl erfolgt aufgrund der Ergebnisse.
+A2,CONJ,wenn,if or whenever,"Ich komme, wenn ich Zeit habe."
+A2,CONJ,weil,because (subordinate clause),"Ich gehe, weil ich müde bin."
+A2,CONJ,anstatt,instead of (with zu),"Er schläft, anstatt zu lernen."
+A2,CONJ,dass,that (introducing a clause),"Ich hoffe, dass du kommst."
+A2,CONJ,doch,yet or but,"Sie wollte kommen, doch sie war krank."
+A2,CONJ,desto,the more (second part of a comparison with je),"Je länger ich warte, desto müder werde ich."
+A2,PRON,etwas,something,Ich möchte etwas essen.
+A2,PRON,jemand,someone,Ist jemand zu Hause?
+A2,PRON,jeder,everyone individually,Hier darf jeder mitmachen.
+A2,PRON,niemand,nobody,Heute ist niemand da.
+A2,PRON,welcher,which one (masculine subject),Und welcher gefällt dir?
+A2,PRON,irgendjemand,anyone at all,Kann mir irgendjemand helfen?
+A2,PRON,einander,each other,Wir helfen einander.
+A2,PRON,vieles,many things,Wir haben vieles gelernt.
+A2,DET,genug,enough,Hast du genug Zeit?
+A2,DET,irgendein,some unspecified,Das ist nicht irgendein Buch.
+B1,VERB,treffen,to meet someone,Wir treffen uns am Bahnhof.
+B1,VERB,stimmen,to be correct,Die Zahlen stimmen nicht.
+B1,VERB,fühlen,to feel,Ich kann meinen Puls fühlen.
+B1,VERB,erinnern,to remind,Kannst du mich an den Termin erinnern?
+B1,VERB,ziehen,to move to a new place,Wir ziehen im Mai nach Bonn.
+B1,VERB,sorgen,to take care of,Wir sorgen für die Getränke.
+B1,VERB,retten,to rescue,Die Feuerwehr konnte alle retten.
+B1,VERB,führen,to lead,Viele Wege führen nach Rom.
+B1,VERB,reichen,to be enough,Zwei Stunden reichen für die Fahrt.
+B1,VERB,klingen,to sound,Die Ideen klingen gut.
+B1,VERB,folgen,to follow,Können Sie mir folgen?
+B1,VERB,kämpfen,to fight for something,Wir kämpfen für faire Löhne.
+B1,VERB,werfen,to throw,Kannst du den Ball weiter werfen?
+B1,VERB,brechen,to break,Du darfst dein Versprechen nicht brechen.
+B1,VERB,erfahren,to find something out,Ich möchte mehr darüber erfahren.
+B1,VERB,bewegen,to move something,Kannst du den Arm bewegen?
+B1,VERB,zerstören,to destroy,Feuer kann ganze Wälder zerstören.
+B1,VERB,übernehmen,to take over,Wer kann meine Schicht übernehmen?
+B1,VERB,melden,to report an incident,Bitte melden Sie den Unfall.
+B1,VERB,überlegen,to consider or think over,Ich muss mir das noch überlegen.
+B1,VERB,verlangen,to demand,Sie verlangen eine Erklärung.
+B1,VERB,zählen,to count,Wir zählen die Stimmen.
+B1,VERB,erhalten,to receive formally,Sie erhalten morgen eine Antwort.
+B1,VERB,wirken,to have an effect,Wann wird das Medikament wirken?
+B1,VERB,behandeln,to treat a patient,Wir behandeln auch Kinder.
+B1,VERB,besorgen,to get hold of something,Kannst du die Karten besorgen?
+B1,VERB,annehmen,to accept an offer,Ich möchte das Angebot annehmen.
+B1,VERB,überraschen,to surprise,Wir wollen sie überraschen.
+B1,VERB,bieten,to offer,Was können Sie mir bieten?
+B1,VERB,leiden,to suffer,Viele Menschen leiden unter dem Lärm.
+B1,VERB,lösen,to solve,Wir müssen das Problem lösen.
+B1,VERB,nutzen,to make use of,Wir nutzen die Gelegenheit.
+B1,VERB,aufgeben,to give up,Du darfst nicht aufgeben.
+B1,VERB,beobachten,to observe,Hier kann man Vögel beobachten.
+B1,VERB,warnen,to warn,Die Behörden warnen vor dem Sturm.
+B1,VERB,erleben,to experience,Im Urlaub kann man viel erleben.
+B1,VERB,aufnehmen,to record audio or video,Darf ich das Gespräch aufnehmen?
+B1,VERB,entdecken,to discover,Wir entdecken neue Orte.
+B1,VERB,vermissen,to miss a person,Wir vermissen unsere Freunde.
+B1,VERB,hinterlassen,to leave a message,Möchten Sie eine Nachricht hinterlassen?
+B1,VERB,schaden,to harm,Abgase schaden der Umwelt.
+B1,VERB,schätzen,to estimate,Können Sie die Kosten schätzen?
+B1,VERB,verbinden,to connect,Brücken verbinden die beiden Stadtteile.
+B1,VERB,genießen,to enjoy,Wir genießen die Ruhe.
+B1,VERB,behaupten,to claim or assert,Das kann jeder behaupten.
+B1,VERB,gelten,to be valid or apply,Die Regeln gelten für alle.
+B1,VERB,bemerken,to notice something,Viele bemerken den Fehler erst spät.
+B1,VERB,begleiten,to accompany,Darf ich Sie begleiten?
+B1,VERB,besprechen,to discuss a specific matter,Wir besprechen den Plan morgen.
+B1,VERB,enttäuschen,to disappoint,Ich möchte dich nicht enttäuschen.
+B1,VERB,wachsen,to grow,Die Pflanzen wachsen schnell.
+B1,VERB,erfüllen,to meet requirements,Wir erfüllen alle Bedingungen.
+B1,VERB,verbieten,to forbid,Die Regeln verbieten das Rauchen.
+B1,VERB,klären,to clarify a matter,Wir müssen noch eine Frage klären.
+B1,VERB,entwickeln,to develop,Wir entwickeln eine neue App.
+B1,VERB,unterstützen,to support,Meine Eltern unterstützen mich.
+B1,VERB,verhindern,to prevent,Wir wollen Unfälle verhindern.
+B1,VERB,verwenden,to use a material or method,Wir verwenden nur frische Zutaten.
+B1,VERB,informieren,to inform,Wir informieren Sie per E-Mail.
+B1,VERB,reagieren,to react,Wie soll ich darauf reagieren?
+B1,VERB,begegnen,to encounter,Hier kann man Rehen begegnen.
+B1,VERB,vermuten,to suspect or suppose,Wir vermuten einen Fehler.
+B1,VERB,leiten,to manage or direct,Wer wird die Sitzung leiten?
+B1,VERB,stammen,to originate,Die Äpfel stammen aus der Region.
+B1,VERB,einstellen,to hire,Wir wollen mehr Personal einstellen.
+B1,VERB,entlassen,to dismiss an employee,Die Firma muss Mitarbeiter entlassen.
+B1,VERB,verursachen,to cause,Autos verursachen Lärm.
+B1,VERB,gründen,to establish an organization,Wir gründen einen Verein.
+B1,VERB,ablehnen,to reject,Ich muss das Angebot ablehnen.
+B1,VERB,fordern,to call for,Die Eltern fordern mehr Sicherheit.
+B1,VERB,benötigen,to require or need,Welche Unterlagen benötigen Sie?
+B1,VERB,gelingen,to succeed or turn out well,Das wird dir gelingen.
+B1,VERB,entfernen,to remove,Wie kann ich den Fleck entfernen?
+B1,VERB,unterbrechen,to interrupt,Darf ich kurz unterbrechen?
+B1,VERB,erhöhen,to raise an amount,Wir müssen die Preise erhöhen.
+B1,VERB,verteilen,to distribute,Die Helfer verteilen Wasser.
+B1,VERB,zustimmen,to agree to something,Ich kann dem Vorschlag zustimmen.
+B1,VERB,beschließen,to decide by resolution,Wir beschließen heute den Haushalt.
+B1,VERB,bedienen,to operate a device,Kannst du die Maschine bedienen?
+B1,VERB,mitteilen,to notify or communicate,Können Sie mir Ihre Adresse mitteilen?
+B1,VERB,entstehen,to arise or come into being,Hier entstehen neue Wohnungen.
+B1,VERB,vertreten,to represent,Wir vertreten die Interessen der Schüler.
+B1,VERB,vermeiden,to avoid doing something,Wir möchten Fehler vermeiden.
+B1,VERB,absagen,to cancel an event,Wir müssen das Treffen absagen.
+B1,VERB,verzichten,to do without,Ich kann auf Zucker verzichten.
+B1,VERB,vorschlagen,to suggest,Darf ich einen anderen Termin vorschlagen?
+B1,VERB,übertreiben,to exaggerate,Du solltest nicht übertreiben.
+B1,VERB,feststellen,to establish a fact,Wir konnten keinen Schaden feststellen.
+B1,VERB,unterrichten,to teach a subject,Ich möchte Deutsch unterrichten.
+B1,VERB,enthalten,to contain,Diese Produkte enthalten Milch.
+B1,VERB,abbrechen,to break off an activity,Wir mussten die Reise abbrechen.
+B1,VERB,verbessern,to improve,Ich möchte mein Deutsch verbessern.
+B1,VERB,abhängen,to depend on,Das wird vom Wetter abhängen.
+B1,VERB,auswählen,to select,Sie können ein Thema auswählen.
+B1,VERB,veröffentlichen,to publish,Wir veröffentlichen die Ergebnisse morgen.
+B1,VERB,scheitern,to fail in an attempt,Der Plan könnte am Geld scheitern.
+B1,VERB,unterscheiden,to distinguish,Kannst du die Zwillinge unterscheiden?
+B1,VERB,entsprechen,to correspond to,Die Angaben entsprechen der Wahrheit.
+B1,VERB,bevorzugen,to prefer,Wir bevorzugen kleine Hotels.
+B1,VERB,beurteilen,to judge or assess,Das kann ich nicht beurteilen.
+B1,VERB,ermöglichen,to make possible,Spenden ermöglichen das Projekt.
+B1,VERB,widersprechen,to contradict,Da muss ich dir widersprechen.
+B1,VERB,beantragen,to apply for an official document,Wo kann ich einen Pass beantragen?
+B1,VERB,beeinflussen,to influence,Farben beeinflussen unsere Stimmung.
+B1,VERB,fortsetzen,to continue an interrupted activity,Wir werden das Gespräch morgen fortsetzen.
+B1,VERB,berechnen,to calculate,Wir berechnen die Entfernung.
+B1,VERB,fördern,to promote or foster,Wir fördern junge Talente.
+B1,VERB,verlängern,to extend the duration of,Ich möchte meinen Vertrag verlängern.
+B1,VERB,zusammenfassen,to summarize,Kannst du den Text zusammenfassen?
+B1,VERB,umtauschen,to exchange a purchase,Kann ich die Schuhe umtauschen?
+B1,VERB,hochladen,to upload,Bitte die Datei hochladen.
+B1,ADJ,hübsch,pretty,Der Garten ist hübsch.
+B1,ADJ,menschlich,human,Fehler sind menschlich.
+B1,ADJ,übrig,left over,Es ist noch etwas Suppe übrig.
+B1,ADJ,schuldig,guilty,Der Angeklagte ist schuldig.
+B1,ADJ,riesig,huge,Die Wohnung ist riesig.
+B1,ADJ,einverstanden,in agreement,Ich bin damit einverstanden.
+B1,ADJ,einsam,lonely,Sie fühlt sich einsam.
+B1,ADJ,offiziell,official,Die Nachricht ist jetzt offiziell.
+B1,ADJ,satt,full after eating,Ich bin schon satt.
+B1,ADJ,mutig,brave,Deine Entscheidung war mutig.
+B1,ADJ,geheim,secret,Die Abstimmung ist geheim.
+B1,ADJ,gering,low or slight,Das Risiko ist gering.
+B1,ADJ,korrekt,accurate or correct,Die Rechnung ist korrekt.
+B1,ADJ,ordentlich,neat and tidy,Sein Zimmer ist ordentlich.
+B1,ADJ,sinnlos,pointless,Der Streit ist sinnlos.
+B1,ADJ,winzig,tiny,Die Küche ist winzig.
+B1,ADJ,außergewöhnlich,exceptional,Seine Leistung war außergewöhnlich.
+B1,ADJ,köstlich,delicious,Die Suppe ist köstlich.
+B1,ADJ,zentral,central,Die Lage ist zentral.
+B1,ADJ,ungewöhnlich,unusual,Schnee im Mai ist ungewöhnlich.
+B1,ADJ,ehrlich,honest,Bitte sei ehrlich zu mir.
+B1,ADJ,endgültig,final,Die Entscheidung ist endgültig.
+B1,ADJ,hilfreich,helpful,Der Hinweis war hilfreich.
+B1,ADJ,höflich,polite,Der Kellner war höflich.
+B1,ADJ,harmlos,harmless,Die Spinne ist harmlos.
+B1,ADJ,zuständig,in charge,Wer ist für die Anmeldung zuständig?
+B1,ADJ,niedrig,low in height,Die Decke ist niedrig.
+B1,ADJ,aufmerksam,attentive,Die Zuhörer waren aufmerksam.
+B1,ADJ,unnötig,unnecessary,Diese Kosten sind unnötig.
+B1,ADJ,finanziell,financial,Die Gründe sind finanziell und politisch.
+B1,ADJ,riskant,risky,Die Reise ist zu riskant.
+B1,ADJ,allgemein,general,Die Antwort ist zu allgemein.
+B1,ADJ,wissenschaftlich,scientific,Die Methode ist wissenschaftlich anerkannt.
+B1,ADJ,selten,rare,Diese Tiere sind selten.
+B1,ADJ,unerwartet,unexpected,Die Nachricht war völlig unerwartet.
+B1,ADJ,kompliziert,complicated,Das Verfahren ist kompliziert.
+B1,ADJ,vertraulich,confidential,Die Daten sind vertraulich.
+B1,ADJ,passend,suitable for the occasion,Das Kleid ist für die Feier passend.
+B1,ADJ,unsicher,uncertain,Ich bin mir noch unsicher.
+B1,ADJ,empfindlich,sensitive,Meine Haut ist empfindlich.
+B1,ADJ,künstlich,artificial,Diese Blumen sind künstlich.
+B1,ADJ,unwahrscheinlich,unlikely,Ein Sieg ist unwahrscheinlich.
+B1,ADJ,flexibel,flexible,Meine Arbeitszeiten sind flexibel.
+B1,ADJ,verständlich,understandable,Ihre Erklärung ist verständlich.
+B1,ADJ,abhängig,dependent,Wir sind vom Wetter abhängig.
+B1,ADJ,stolz,proud,Sie ist stolz auf ihren Sohn.
+B1,ADJ,sichtbar,visible,Der Mond ist schon sichtbar.
+B1,ADJ,gerecht,fair or just,Die Verteilung ist gerecht.
+B1,ADJ,fällig,due for payment,Die Rechnung ist morgen fällig.
+B1,ADJ,sinnvoll,sensible or worthwhile,Diese Änderung ist sinnvoll.
+B1,ADJ,erforderlich,required,Eine Anmeldung ist erforderlich.
+B1,ADJ,geeignet,suitable for a purpose,Ist der Film für Kinder geeignet?
+B1,ADJ,eindeutig,unambiguous,Das Ergebnis ist eindeutig.
+B1,ADJ,zuverlässig,reliable,Unser Bus ist sehr zuverlässig.
+B1,ADJ,gemütlich,cozy,Dein Zimmer ist gemütlich.
+B1,ADJ,neugierig,curious,Die Kinder sind neugierig.
+B1,ADJ,zugänglich,accessible,Der Garten ist öffentlich zugänglich.
+B1,ADJ,gründlich,thorough,Die Untersuchung war gründlich.
+B1,ADJ,mündlich,oral or spoken,Der zweite Teil der Prüfung ist mündlich.
+B1,ADJ,ausreichend,sufficient,Die Zeit ist ausreichend.
+B1,ADJ,regelmäßig,regular,Sein Puls ist regelmäßig.
+B1,ADV,nun,now at this point,Was machen wir nun?
+B1,ADV,wieso,how come,Und wieso fragst du?
+B1,ADV,ziemlich,quite or rather,Das ist ziemlich teuer.
+B1,ADV,überhaupt,at all,Hast du überhaupt Zeit?
+B1,ADV,kaum,hardly,Ich kann dich kaum hören.
+B1,ADV,bereits,already (formal),Die Frist ist bereits abgelaufen.
+B1,ADV,trotzdem,nevertheless,"Es regnet, trotzdem fahren wir los."
+B1,ADV,danach,afterwards,Wir essen und gehen danach spazieren.
+B1,ADV,deswegen,for that reason,"Der Zug fiel aus, deswegen kam ich zu spät."
+B1,ADV,eher,rather or more likely,Das ist eher unwahrscheinlich.
+B1,ADV,tatsächlich,in fact,Er ist tatsächlich gekommen.
+B1,ADV,jemals,ever,Warst du jemals in Wien?
+B1,ADV,unterwegs,on the way,Wir sind schon unterwegs.
+B1,ADV,irgendwann,at some point,Wir sehen uns irgendwann wieder.
+B1,ADV,bisher,so far,Alles lief bisher gut.
+B1,ADV,zumindest,at least in one respect,Er hat es zumindest versucht.
+B1,ADV,sowieso,anyway,Ich muss sowieso gehen.
+B1,ADV,diesmal,this time,Wir fahren diesmal mit dem Zug.
+B1,ADV,übrigens,by the way,Ich habe übrigens morgen frei.
+B1,ADV,miteinander,with one another,Wir reden viel miteinander.
+B1,ADV,allerdings,however,"Das ist möglich, allerdings dauert es lange."
+B1,ADV,ungefähr,approximately,Das dauert ungefähr eine Stunde.
+B1,ADV,daher,hence,"Es ist glatt, daher fahren wir langsam."
+B1,ADV,offenbar,apparently,Sie hat offenbar verschlafen.
+B1,ADV,vorhin,a short while ago,Er war vorhin hier.
+B1,ADV,dorthin,to that place,Wie komme ich dorthin?
+B1,ADV,normalerweise,normally,Ich arbeite normalerweise zu Hause.
+B1,ADV,neulich,the other day,Ich habe sie neulich getroffen.
+B1,ADV,umsonst,in vain,Wir haben umsonst gewartet.
+B1,ADV,ebenfalls,likewise,Sie kommt ebenfalls mit.
+B1,ADV,jederzeit,at any time,Du kannst mich jederzeit anrufen.
+B1,ADV,inzwischen,in the meantime,Die Kinder sind inzwischen erwachsen.
+B1,ADV,beinahe,nearly,Ich hätte beinahe den Zug verpasst.
+B1,ADV,jedoch,however (contrast),"Wir wollten gehen, es war jedoch zu spät."
+B1,ADV,gleichzeitig,at the same time,Alle reden gleichzeitig.
+B1,ADV,rechtzeitig,in time,Wir kamen rechtzeitig zum Konzert.
+B1,ADV,erneut,once again,Bitte versuchen Sie es erneut.
+B1,ADV,kürzlich,recently,Wir sind kürzlich umgezogen.
+B1,ADV,höchstens,at most,Wir haben höchstens zehn Minuten.
+B1,ADV,zunächst,initially,Ich war zunächst skeptisch.
+B1,ADV,absichtlich,on purpose,Das habe ich nicht absichtlich gemacht.
+B1,ADV,lediglich,merely,Ich wollte lediglich helfen.
+B1,ADV,andererseits,on the other hand,"Der Weg ist lang, andererseits ist er schön."
+B1,ADV,hauptsächlich,mainly,Wir verkaufen hauptsächlich Gemüse.
+B1,ADV,mittlerweile,by now,Sie spricht mittlerweile gut Deutsch.
+B1,ADV,insgesamt,in total,Wir sind insgesamt acht Personen.
+B1,ADV,ausschließlich,exclusively,Wir verwenden ausschließlich Holz.
+B1,ADV,jeweils,each or respectively,Die Gruppen bestehen aus jeweils fünf Personen.
+B1,ADV,spätestens,at the latest,Bitte komm spätestens um acht.
+B1,ADV,voraussichtlich,as currently expected,Der Zug kommt voraussichtlich um acht an.
+B1,ADV,einerseits,on the one hand,"Ich bin einerseits müde, andererseits möchte ich noch lesen."
+B1,ADP,statt,instead of,Ich trinke Wasser statt Kaffee.
+B1,ADP,entlang,along,Wir gehen den Fluss entlang.
+B1,ADP,trotz,despite,Wir gehen trotz des Regens spazieren.
+B1,ADP,innerhalb,within,Wir antworten innerhalb einer Woche.
+B1,ADP,per,by means of,Bitte senden Sie das Dokument per Post.
+B1,ADP,entgegen,contrary to,Es blieb entgegen unserer Erwartung trocken.
+B1,ADP,jenseits,beyond,Das Dorf liegt jenseits der Grenze.
+B1,ADP,angesichts,in view of,Wir zögern angesichts der hohen Kosten.
+B1,ADP,zufolge,according to (after a noun),Dem Bericht zufolge sinken die Preise.
+B1,ADP,einschließlich,including,Der Preis beträgt einschließlich Versand zehn Euro.
+B1,CONJ,ob,whether,"Ich frage mich, ob er kommt."
+B1,CONJ,bevor,before,"Ruf an, bevor du losfährst."
+B1,CONJ,während,while,"Ich lese, während sie kocht."
+B1,CONJ,falls,in case,"Ruf mich an, falls du Hilfe brauchst."
+B1,CONJ,solange,as long as,"Du kannst bleiben, solange du willst."
+B1,CONJ,sondern,but rather (after a negative),"Wir fahren nicht heute, sondern morgen."
+B1,CONJ,nachdem,after,"Wir gingen, nachdem wir bezahlt hatten."
+B1,CONJ,sobald,as soon as,"Ich rufe an, sobald ich ankomme."
+B1,CONJ,obwohl,although,"Er läuft, obwohl er müde ist."
+B1,CONJ,indem,by doing something,"Man lernt, indem man übt."
+B1,CONJ,sowie,as well as,Wir verkaufen Bücher sowie Zeitschriften.
+B1,CONJ,sodass,so that (result),"Es schneite stark, sodass wir zu Hause blieben."
+B1,PRON,mehrere,several,Ich habe mehrere davon gelesen.
+B1,PRON,derselbe,the same one (masculine subject),Der Fahrer ist immer derselbe.
+B1,DET,aller,all (genitive plural),Trotz aller Schwierigkeiten gelang es uns.
+B2,VERB,einbringen,to contribute an idea,Alle dürfen eigene Ideen einbringen.
+B2,VERB,entziehen,to revoke a right,Das Gericht kann ihm die Fahrerlaubnis entziehen.
+B2,VERB,vorgeben,to pretend,"Er wollte vorgeben, krank zu sein."
+B2,VERB,meiden,to steer clear of,Wir meiden den Berufsverkehr.
+B2,VERB,vermitteln,to convey knowledge,Der Kurs soll Grundlagen vermitteln.
+B2,VERB,stärken,to strengthen,Wir möchten die Zusammenarbeit stärken.
+B2,VERB,einhalten,to comply with,Wir müssen die Frist einhalten.
+B2,VERB,ähneln,to resemble,Die Geschwister ähneln einander.
+B2,VERB,überwältigen,to overwhelm,Die vielen Eindrücke können einen überwältigen.
+B2,VERB,nachkommen,to fulfill an obligation,Wir müssen dieser Pflicht nachkommen.
+B2,VERB,erweitern,to expand,Wir wollen unser Angebot erweitern.
+B2,VERB,verfehlen,to miss a target,Wir könnten unser Ziel verfehlen.
+B2,VERB,erlangen,to attain,Sie will finanzielle Unabhängigkeit erlangen.
+B2,VERB,weitergeben,to pass information on,Darf ich Ihre Nummer weitergeben?
+B2,VERB,neigen,to tend toward,"Viele neigen dazu, zu spät anzufangen."
+B2,VERB,anordnen,to order an official measure,Die Behörde kann eine Prüfung anordnen.
+B2,VERB,auslassen,to omit,Du kannst den Abschnitt auslassen.
+B2,VERB,bedürfen,to require (with genitive),Diese Änderungen bedürfen einer Genehmigung.
+B2,VERB,benachrichtigen,to notify someone,Wir benachrichtigen Sie schriftlich.
+B2,VERB,anpassen,to adapt something,Wir müssen den Plan anpassen.
+B2,VERB,senken,to lower or reduce,Die Firma will die Kosten senken.
+B2,VERB,angehören,to belong to an organization,Wer darf dem Verein angehören?
+B2,VERB,profitieren,to benefit,Alle profitieren von der Änderung.
+B2,VERB,definieren,to define,Wie würden Sie den Begriff definieren?
+B2,VERB,nachgehen,to investigate a lead,Wir müssen dem Hinweis nachgehen.
+B2,VERB,überdenken,to reconsider,Wir sollten unsere Strategie überdenken.
+B2,VERB,veranlassen,to arrange for an action,Wir werden eine Prüfung veranlassen.
+B2,VERB,äußern,to express an opinion,Jeder darf Kritik äußern.
+B2,VERB,unterdrücken,to suppress,Sie konnte ein Lachen kaum unterdrücken.
+B2,VERB,erforschen,to explore scientifically,Wir erforschen das Klima.
+B2,VERB,wiederherstellen,to restore,Wie kann ich die Datei wiederherstellen?
+B2,VERB,übertreffen,to exceed expectations,Die Zahlen übertreffen unsere Erwartungen.
+B2,VERB,gestalten,to shape or design,Wie können wir den Unterricht gestalten?
+B2,VERB,aufteilen,to divide up,Wir müssen die Aufgaben aufteilen.
+B2,VERB,unterbringen,to accommodate,Wo können wir die Gäste unterbringen?
+B2,VERB,beruhen,to be based on,Die Ergebnisse beruhen auf Daten.
+B2,VERB,beitreten,to join an organization,Ich will dem Verein beitreten.
+B2,VERB,steuern,to steer or control,Wer kann das Boot steuern?
+B2,VERB,recherchieren,to research a topic,Wir recherchieren für einen Artikel.
+B2,VERB,erfolgen,to take place formally,Die Zahlung muss sofort erfolgen.
+B2,VERB,zurückverfolgen,to trace back,Wir können den Ursprung zurückverfolgen.
+B2,VERB,einsehen,to acknowledge a mistake,Er wollte seinen Fehler nicht einsehen.
+B2,VERB,bestreiten,to deny a claim,Sie bestreiten den Vorwurf.
+B2,VERB,abweisen,to turn someone away,Wir dürfen niemanden abweisen.
+B2,VERB,begleichen,to settle a bill,Ich möchte die Rechnung begleichen.
+B2,VERB,vorziehen,to favor one option over another,Ich würde den Zug dem Auto vorziehen.
+B2,VERB,einleiten,to initiate proceedings,Wir müssen ein Verfahren einleiten.
+B2,VERB,anführen,to cite a reason,Welche Gründe können Sie anführen?
+B2,VERB,nachgeben,to give in,Wir werden dem Druck nicht nachgeben.
+B2,VERB,ermutigen,to encourage,Wir ermutigen alle zur Teilnahme.
+B2,VERB,beabsichtigen,to intend,Was beabsichtigen Sie zu tun?
+B2,VERB,freigeben,to release for use,Wann können wir die Straße freigeben?
+B2,VERB,herausfordern,to challenge,Diese Aufgabe wird uns herausfordern.
+B2,VERB,aufdecken,to uncover a hidden problem,Die Prüfung soll Fehler aufdecken.
+B2,VERB,aufzeichnen,to record data,Das Gerät kann Temperaturen aufzeichnen.
+B2,VERB,erwidern,to respond to a remark,Was soll ich darauf erwidern?
+B2,VERB,streben,to strive for,Wir streben nach einer fairen Lösung.
+B2,VERB,ausweichen,to dodge,Er wollte der Frage ausweichen.
+B2,VERB,vorsehen,to provide for in a plan,Wir sollten mehr Zeit vorsehen.
+B2,VERB,beitragen,to contribute to an outcome,Alle können zum Erfolg beitragen.
+B2,VERB,ausüben,to exert,Niemand darf Druck ausüben.
+B2,VERB,steigern,to boost,Wir wollen die Qualität steigern.
+B2,VERB,erwerben,to acquire,Hier können Sie neue Kenntnisse erwerben.
+B2,VERB,durchsetzen,to enforce,Wir müssen die Regeln durchsetzen.
+B2,VERB,beheben,to fix a fault,Wie können wir den Fehler beheben?
+B2,VERB,erzielen,to achieve a result,Wir konnten gute Ergebnisse erzielen.
+B2,VERB,übermitteln,to transmit,Bitte übermitteln Sie die Daten elektronisch.
+B2,VERB,wahrnehmen,to perceive,Wir können den Geruch kaum wahrnehmen.
+B2,VERB,einschätzen,to assess a situation,Wie würden Sie die Lage einschätzen?
+B2,VERB,vernachlässigen,to neglect,Wir dürfen die Wartung nicht vernachlässigen.
+B2,VERB,beinhalten,to include or comprise,Die Kurse beinhalten praktische Übungen.
+B2,VERB,anwenden,to apply a method,Wann kann ich diese Methode anwenden?
+B2,VERB,beeinträchtigen,to impair,Lärm kann den Schlaf beeinträchtigen.
+B2,VERB,nachlassen,to subside,Der Regen soll bald nachlassen.
+B2,VERB,begrenzen,to limit,Wir müssen die Kosten begrenzen.
+B2,VERB,entnehmen,to extract information,Details können Sie der Tabelle entnehmen.
+B2,VERB,berücksichtigen,to take into account,Wir müssen alle Wünsche berücksichtigen.
+B2,VERB,vorlegen,to present a document,Sie müssen Ihren Pass vorlegen.
+B2,VERB,voraussetzen,to presuppose,Das kann man nicht einfach voraussetzen.
+B2,VERB,betonen,to emphasize,Ich möchte diesen Punkt betonen.
+B2,VERB,formulieren,to put into words,Können Sie die Frage anders formulieren?
+B2,VERB,umsetzen,to put into practice,Wir wollen den Plan umsetzen.
+B2,VERB,auffordern,to call on someone to act,Wir müssen ihn zum Handeln auffordern.
+B2,VERB,erwägen,to consider a possibility,Wir erwägen einen Umzug.
+B2,VERB,ausgleichen,to compensate for,Wie können wir den Verlust ausgleichen?
+B2,VERB,nachweisen,to provide evidence of,Sie müssen ihre Kenntnisse nachweisen.
+B2,VERB,bewerten,to evaluate or rate,Wie bewerten Sie den Kurs?
+B2,VERB,beanspruchen,to take up time or space,Die Prüfung wird viel Zeit beanspruchen.
+B2,VERB,entlasten,to ease the burden on,Wir wollen die Familien entlasten.
+B2,VERB,überfordern,to demand too much of someone,Wir dürfen die Kinder nicht überfordern.
+B2,VERB,vorliegen,to be available for inspection,Die Unterlagen müssen morgen vorliegen.
+B2,VERB,bewältigen,to cope with,Wie können wir die Krise bewältigen?
+B2,VERB,hinnehmen,to put up with,Das müssen wir nicht hinnehmen.
+B2,VERB,prägen,to have a lasting influence on,Erfahrungen prägen den Charakter.
+B2,VERB,verzögern,to delay,Streiks können die Lieferung verzögern.
+B2,VERB,verringern,to decrease,Wir wollen das Risiko verringern.
+B2,VERB,verweisen,to refer someone to,Darf ich auf die Anleitung verweisen?
+B2,VERB,freisetzen,to release a substance,Brände können Schadstoffe freisetzen.
+B2,VERB,überarbeiten,to revise,Ich muss den Entwurf überarbeiten.
+B2,VERB,aushandeln,to negotiate terms,Wir wollen einen Vertrag aushandeln.
+B2,VERB,hervorrufen,to trigger a reaction,Diese Stoffe können Allergien hervorrufen.
+B2,VERB,vorschreiben,to stipulate,Das Gesetz kann eine Frist vorschreiben.
+B2,VERB,koordinieren,to coordinate,Wir müssen die Termine koordinieren.
+B2,VERB,verwalten,to administer or manage,Wir verwalten mehrere Gebäude.
+B2,VERB,dokumentieren,to document,Bitte dokumentieren Sie alle Änderungen.
+B2,VERB,weiterleiten,to forward a message,Kannst du die E-Mail weiterleiten?
+B2,VERB,kürzen,to shorten a text,Wir müssen den Artikel kürzen.
+B2,ADJ,endlos,endless,Die Wartezeit schien endlos.
+B2,ADJ,moralisch,moral,Diese Entscheidung ist moralisch fragwürdig.
+B2,ADJ,intern,internal,Die Unterlagen sind nur intern verfügbar.
+B2,ADJ,spontan,spontaneous,Der Besuch war spontan.
+B2,ADJ,korrupt,corrupt,Die Verwaltung galt als korrupt.
+B2,ADJ,psychisch,psychological,Die Belastung ist vor allem psychisch.
+B2,ADJ,effektiv,effective,Diese Methode ist sehr effektiv.
+B2,ADJ,ungerecht,unfair,Die Regel ist ungerecht.
+B2,ADJ,heikel,delicate or tricky,Die Situation ist heikel.
+B2,ADJ,bedeutend,significant,Der Unterschied ist bedeutend.
+B2,ADJ,voreilig,premature or hasty,Dieses Urteil wäre voreilig.
+B2,ADJ,unangenehm,unpleasant,Die Frage ist mir unangenehm.
+B2,ADJ,lästig,annoying,Der Lärm ist lästig.
+B2,ADJ,kurzfristig,short term,Unsere Planung ist sehr kurzfristig.
+B2,ADJ,entscheidend,decisive,Die letzte Stimme war entscheidend.
+B2,ADJ,dauerhaft,lasting,Die Schäden sind dauerhaft.
+B2,ADJ,identisch,identical,Die beiden Texte sind identisch.
+B2,ADJ,neutral,neutral,Die Bewertung soll neutral sein.
+B2,ADJ,bescheiden,modest,Trotz seines Erfolgs blieb er bescheiden.
+B2,ADJ,bedauerlich,regrettable,Die Absage ist bedauerlich.
+B2,ADJ,vollständig,complete,Sind die Unterlagen vollständig?
+B2,ADJ,großzügig,generous,Das Angebot ist großzügig.
+B2,ADJ,unklar,unclear,Die Ursache bleibt unklar.
+B2,ADJ,angemessen,appropriate,Ist der Preis angemessen?
+B2,ADJ,unzählig,countless,Die Möglichkeiten sind fast unzählig.
+B2,ADJ,intakt,intact,Die Verpackung ist intakt.
+B2,ADJ,vorhanden,present or in stock,Genug Plätze sind vorhanden.
+B2,ADJ,originell,inventive or original,Die Idee ist originell.
+B2,ADJ,ehrgeizig,ambitious,Das Ziel ist ehrgeizig.
+B2,ADJ,unberechenbar,unpredictable,Das Wetter ist unberechenbar.
+B2,ADJ,wachsam,vigilant,Wir müssen wachsam bleiben.
+B2,ADJ,unmittelbar,immediate,Die Gefahr ist unmittelbar.
+B2,ADJ,diplomatisch,diplomatic,Ihre Antwort war diplomatisch.
+B2,ADJ,effizient,efficient,Das Verfahren ist effizient.
+B2,ADJ,unabhängig,independent,Die Redaktion ist unabhängig.
+B2,ADJ,oberflächlich,superficial,Die Analyse ist zu oberflächlich.
+B2,ADJ,beeindruckend,impressive,Die Aussicht ist beeindruckend.
+B2,ADJ,vage,vague,Seine Angaben bleiben vage.
+B2,ADJ,instabil,unstable,Die Verbindung ist instabil.
+B2,ADJ,lebhaft,lively,Die Diskussion war lebhaft.
+B2,ADJ,offensichtlich,obvious,Der Fehler war offensichtlich.
+B2,ADJ,rücksichtslos,inconsiderate,Sein Verhalten war rücksichtslos.
+B2,ADJ,zerbrechlich,fragile,Das Glas ist zerbrechlich.
+B2,ADJ,relevant,relevant,Dieser Punkt ist relevant.
+B2,ADJ,vielversprechend,promising,Die ersten Ergebnisse sind vielversprechend.
+B2,ADJ,hartnäckig,persistent or stubborn,Der Fleck ist hartnäckig.
+B2,ADJ,erreichbar,reachable,Ich bin telefonisch erreichbar.
+B2,ADJ,zwecklos,futile,Weiteres Warten ist zwecklos.
+B2,ADJ,konkret,specific or concrete,Der Vorschlag ist sehr konkret.
+B2,ADJ,unangebracht,inappropriate,Diese Bemerkung war unangebracht.
+B2,ADJ,unversehrt,unharmed,Alle blieben unversehrt.
+B2,ADJ,gegenwärtig,present in one’s mind,Die Erinnerung ist noch gegenwärtig.
+B2,ADJ,gleichgültig,indifferent,Die Kritik ist ihm gleichgültig.
+B2,ADJ,glaubwürdig,credible,Der Bericht klingt glaubwürdig.
+B2,ADJ,seriös,reputable,Ist der Anbieter seriös?
+B2,ADJ,wohlhabend,wealthy,Die Familie ist wohlhabend.
+B2,ADJ,erfreulich,pleasing,Die Entwicklung ist erfreulich.
+B2,ADJ,unvermeidlich,unavoidable,Die Verzögerung war unvermeidlich.
+B2,ADJ,zuversichtlich,confident about the future,Wir bleiben zuversichtlich.
+B2,ADJ,leichtsinnig,reckless,"Es war leichtsinnig, ohne Helm zu fahren."
+B2,ADJ,anspruchsvoll,demanding,Die Aufgabe ist anspruchsvoll.
+B2,ADJ,einflussreich,influential,Der Verband ist einflussreich.
+B2,ADJ,akzeptabel,acceptable,Das Ergebnis ist akzeptabel.
+B2,ADV,vorübergehend,temporarily,Die Bibliothek bleibt vorübergehend geschlossen.
+B2,ADV,inwiefern,in what respect,Und inwiefern betrifft uns das?
+B2,ADV,ohnehin,in any case,Ich wollte ohnehin anrufen.
+B2,ADV,derzeit,currently,Das Büro ist derzeit geschlossen.
+B2,ADV,mehrmals,several times,Ich habe mehrmals angerufen.
+B2,ADV,somit,thus,"Alle sind da, somit können wir beginnen."
+B2,ADV,zueinander,toward each other,Sie sind freundlich zueinander.
+B2,ADV,überaus,exceedingly,Der Vortrag war überaus interessant.
+B2,ADV,buchstäblich,literally,Das Wasser stand uns buchstäblich bis zum Hals.
+B2,ADV,füreinander,for each other,Wir sind immer füreinander da.
+B2,ADV,auswendig,by heart,Sie kennt das Gedicht auswendig.
+B2,ADV,tagsüber,during the day,Wir arbeiten tagsüber.
+B2,ADV,demnächst,in the near future,Die Ausstellung endet demnächst.
+B2,ADV,allmählich,gradually,Die Lage bessert sich allmählich.
+B2,ADV,gelegentlich,occasionally,Wir treffen uns gelegentlich.
+B2,ADV,glücklicherweise,fortunately,Es wurde glücklicherweise niemand verletzt.
+B2,ADV,keineswegs,by no means,Das ist keineswegs sicher.
+B2,ADV,hierbei,in doing so,Was ist hierbei zu beachten?
+B2,ADV,umgehend,without delay,Bitte antworten Sie umgehend.
+B2,ADV,vorerst,for the time being,Die Straße bleibt vorerst gesperrt.
+B2,ADV,zutiefst,deeply,Ich bin zutiefst enttäuscht.
+B2,ADV,meinerseits,on my part,Das war ein Fehler meinerseits.
+B2,ADV,zugleich,at once or simultaneously,Er ist Lehrer und zugleich Autor.
+B2,ADV,wodurch,by what means,Und wodurch entsteht der Lärm?
+B2,ADV,zudem,moreover,Die Wohnung ist zudem sehr hell.
+B2,ADV,seither,since then,Wir haben uns seither nicht gesehen.
+B2,ADV,annähernd,approximately or close to,Die beiden Texte sind annähernd gleich lang.
+B2,ADV,keinesfalls,under no circumstances,Das darf keinesfalls passieren.
+B2,ADV,bislang,up to now,Wir haben bislang keine Antwort erhalten.
+B2,ADV,versehentlich,by accident,Ich habe die Datei versehentlich gelöscht.
+B2,ADV,insbesondere,in particular,Die Regel gilt insbesondere für Kinder.
+B2,ADV,vielmehr,rather or more accurately,"Es war kein Zufall, vielmehr war es geplant."
+B2,ADV,teilweise,partly,Die Straße ist teilweise gesperrt.
+B2,ADV,letztlich,ultimately,Die Entscheidung liegt letztlich bei dir.
+B2,ADV,anschließend,subsequently,Wir essen und gehen anschließend ins Kino.
+B2,ADV,wiederum,in turn,Das erhöht wiederum die Kosten.
+B2,ADV,daraufhin,in response to that,"Sie rief an, daraufhin fuhr ich los."
+B2,ADV,ausnahmsweise,as an exception,Heute schließen wir ausnahmsweise früher.
+B2,ADV,gegeneinander,against each other,Die Teams spielen gegeneinander.
+B2,ADV,hingegen,by contrast,"Ich mag Tee, mein Bruder hingegen trinkt Kaffee."
+B2,ADV,gewissermaßen,in a sense,Das ist gewissermaßen ein Neuanfang.
+B2,ADV,weitaus,by far or much,Der Weg ist weitaus länger.
+B2,ADV,hintereinander,in a row,Es regnete drei Tage hintereinander.
+B2,ADV,höchstwahrscheinlich,most likely,Sie kommt höchstwahrscheinlich morgen.
+B2,ADV,währenddessen,meanwhile,"Ich koche, du kannst währenddessen lesen."
+B2,ADV,ausdrücklich,explicitly,Ich habe ausdrücklich zugestimmt.
+B2,ADV,nahezu,almost entirely,Der Saal ist nahezu voll.
+B2,ADV,drittens,thirdly,Und drittens fehlen uns die Mittel.
+B2,ADP,zuliebe,for the sake of (after a noun),Wir gehen der Umwelt zuliebe zu Fuß.
+B2,ADP,anstelle,in place of,Sie spricht anstelle des Vorsitzenden.
+B2,ADP,anhand,using as a basis,Ich erkläre es anhand eines Beispiels.
+B2,ADP,inmitten,in the midst of,Das Haus liegt inmitten eines Waldes.
+B2,ADP,samt,together with,Er verkaufte das Haus samt Garten.
+B2,CONJ,sowohl,both (paired with als auch),Sie spricht sowohl Deutsch als auch Englisch.
+B2,CONJ,sofern,provided that,"Wir kommen, sofern es möglich ist."
+B2,CONJ,geschweige,let alone (with denn),"Er hat keine Zeit zum Lesen, geschweige denn zum Reisen."
+B2,PRON,jedermann,everybody (formal),Der Park ist für jedermann zugänglich.
+B2,PRON,dergleichen,things of that kind,Ich habe nichts dergleichen gesagt.
+B2,DET,einiger,some (feminine dative),Nach einiger Zeit kam der Bus.

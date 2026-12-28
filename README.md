@@ -21,6 +21,8 @@
 
 ## 数据来源与致谢
 
-词汇练习可选择 A1、A2、B1 或 B2。英德互译首批收录 149 个带英文释义的词条。选择「德语词形」可另练各等级的名词冠词与主格复数。等级取自 Wordhoard 的估计值。[A1–B2 原始筛选表](web/wordhoard/wordhoard-a1-b2.csv)
+词汇练习可选择 A1、A2、B1 或 B2。英德互译收录 4,292 个单词和 441 个介词搭配与固定搭配。3,283 个名词均可练习单数和冠词，其中 3,061 个还可练习复数。选择「德语词形」可单练冠词或复数。457 个动词均可按六种时态、六组人称练习变位。词汇等级为估计值。
+
+[英德练习词表](web/wordhoard/practice-a1-b2.csv) · [动词变位表](web/wordhoard/conjugations-a1-b2.csv) · [A1–B2 原始筛选表](web/wordhoard/wordhoard-a1-b2.csv)
 
 感谢 Gregor Weichbrodt、german-nouns 项目贡献者、德语维基词典编者，以及 German Prepositions Anki 作者 Yuhou Zhou。[上游项目、许可与改编说明](CREDITS.md)

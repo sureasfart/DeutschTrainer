@@ -39,5 +39,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Wordhoard v0.1.0 (natema) · https://github.com/natema/wordhoard/releases/tag/v0.1.0
-词间提取德语 A1 至 B2 估计等级，保留源数据，并为部分词条另写英文释义。名词练习合并大小写并与 german-nouns 核对冠词与复数。筛选表及改编数据按 CC BY-SA 4.0 分享。https://creativecommons.org/licenses/by-sa/4.0/
+词间提取德语 A1 至 B2 估计等级，保留源数据，为练习词条另写英文释义、补充例句和动词变位。名词练习合并大小写，结合 german-nouns 与德语维基词典核对词义和词形，按义项调整部分复数。Wordhoard 筛选表及改编词汇和变位数据按 CC BY-SA 4.0 分享。https://creativecommons.org/licenses/by-sa/4.0/
+practice-a1-b2.csv 另收录 German Prepositions Anki 的搭配与例句，沿用原有 MIT 许可及署名。三道自编固定搭配题的 A1 等级为本项目估计。
 来源包括 Wiktionary 编者、Gregor Weichbrodt 与 german-nouns 贡献者、Tatu Ylönen 的 wiktextract 与 kaikki.org、OpenSubtitles、Hermit Dave 的 FrequencyWords 及 spaCy。上游署名说明：https://github.com/natema/wordhoard/blob/v0.1.0/NOTICE.md

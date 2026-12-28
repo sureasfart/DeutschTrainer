@@ -23,11 +23,28 @@ assert.deepEqual(s.options.category,["全部类型","名词","动词","介词","
 assert.deepEqual(s.options.direction,["英语 → 德语","德语 → 英语","德语词形"]);
 assert.deepEqual(s.options.noun_mode,["全部题型","只填冠词","只填复数"]);
 assert.equal(s.filters.noun_mode,"全部题型");
-assert.equal((await api("cards",{},admin)).data.count,6990);
-for (const [level,expected] of [["A1",36],["A2",36],["B1",41],["B2",36]]) {
+assert.equal((await api("cards",{},admin)).data.count,30797);
+for (const [level,conjunctions] of [["A1",5],["A2",6],["B1",12],["B2",3]]) {
  const translation=(await api("round",{filters:{...s.filters,level,direction:"德语 → 英语"}},a)).data;
- assert.equal(translation.total,expected);
+ assert.equal(translation.total,100);
  assert.ok(translation.question.options.length && translation.question.options.every(text=>text.trim()));
+ for(const category of ["副词","连词","代词","限定词","介词","固定搭配","形容词"]){
+   for(const direction of ["英语 → 德语","德语 → 英语"]){
+     const round=(await api("round",{filters:{...s.filters,level,category,direction}},b)).data;
+     assert.ok(round.total>0, level+category+direction);
+     assert.equal(round.question.kind,category);
+     if(category==="连词")assert.equal(round.total,conjunctions);
+     if(direction==="德语 → 英语")assert.equal(round.question.options.length,3);
+     else if(["连词","代词","限定词","介词","固定搭配"].includes(category))assert.match(round.question.prompt,/___/);
+   }
+ }
+ for(const [i,tense] of s.options.tense.slice(1).entries()){
+   const person=s.options.person[i+1];
+   const drill=(await api("round",{filters:{...s.filters,category:"动词",level,tense,person}},b)).data;
+   assert.equal(drill.total,100);
+   assert.ok(drill.question.prompt.startsWith(person+" · "));
+   assert.ok(drill.question.prompt.includes("（"+tense+"）"));
+ }
  const filters={...s.filters,level,category:"名词",direction:"德语词形"};
  const forms=(await api("round",{filters},a)).data;
  assert.equal(forms.total,100);
@@ -42,14 +59,16 @@ for (const [level,expected] of [["A1",36],["A2",36],["B1",41],["B2",36]]) {
    assert.equal(saved.level,level);
    assert.equal(saved.noun_mode,noun_mode);
    const reverse=(await api("round",{filters:{...saved,direction:"德语 → 英语"}},a)).data;
-   assert.equal(reverse.total,level.startsWith("A")?10:11);
+   assert.equal(reverse.total,100);
    assert.equal(reverse.question.direction,"德语 → 英语");
  }
 }
 assert.equal((await api("cards",{},a)).status,403);
 assert.equal((await api("stats")).status,401);
 const normal=(await api("round",{filters:{...s.filters,category:"名词",level:"A1",noun_mode:"只填冠词"}},a)).data;
-assert.equal(normal.total,10);
+assert.equal(normal.total,100);
+assert.ok(normal.question.cue.trim());
+assert.ok(normal.question.prompt.includes("包含"));
 const run=(await api("round",{filters:{...s.filters,category:"名词",direction:"德语词形"}},a)).data;
 assert.equal((await api("skip",{round:run.round,index:0},b)).status,400);
 const skip=await api("skip",{round:run.round,index:0},a);

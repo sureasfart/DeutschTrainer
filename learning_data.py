@@ -43,25 +43,33 @@ _VERBS = {
                 "rief an, riefst an, rief an, riefen an, rieft an, riefen an", "haben", "angerufen"),
 }
 
-def _build_verb_tables():
+def build_verb_tables(verbs):
     cards = []
     features = {}
     irregular = []
-    for lemma, (english, present, past, auxiliary, participle) in _VERBS.items():
+    for lemma, (english, present, past, auxiliary, participle) in verbs.items():
         present_forms = present.split(", ")
         past_forms = past.split(", ")
-        perfect_forms = [f"{aux} {participle}" for aux in _VERBS[auxiliary][1].split(", ")]
+        auxiliaries = auxiliary.split("|")
+        participles = participle.split("|")
+
+        def compound_forms(tense_index):
+            series = [_VERBS[aux][tense_index].split(", ") for aux in auxiliaries]
+            return ["|".join(f"{form} {part}" for form in forms for part in participles)
+                    for forms in zip(*series, strict=True)]
+
+        perfect_forms = compound_forms(1)
         for tense, tense_id, description, forms in (
             ("Präsens", "pres", "现在时", present_forms),
             ("Präteritum", "past", "过去时", past_forms),
             ("Perfekt", "perf", "现在完成时", perfect_forms),
-            ("Plusquamperfekt", "plup", "过去完成时",
-             [f"{aux} {participle}" for aux in _VERBS[auxiliary][2].split(", ")]),
+            ("Plusquamperfekt", "plup", "过去完成时", compound_forms(2)),
             ("Futur I", "fut1", "第一将来时", [f"{aux} {lemma}" for aux in _WERDEN]),
             ("Futur II", "fut2", "第二将来时",
-             [f"{aux} {participle} {auxiliary}" for aux in _WERDEN]),
+             ["|".join(f"{form} {part} {aux}" for aux in auxiliaries for part in participles)
+              for form in _WERDEN]),
         ):
-            for person, person_id, form in zip(_PERSONS, _PERSON_IDS, forms):
+            for person, person_id, form in zip(_PERSONS, _PERSON_IDS, forms, strict=True):
                 card_id = f"verb:{lemma}:{tense_id}:{person_id}"
                 prompt = (f"{person} · {description}（{tense}） · 动词原形以 {lemma[0]} 开头。\n"
                           "按陈述句语序写动词部分，省略主语。")
@@ -72,7 +80,7 @@ def _build_verb_tables():
     return cards, features, irregular
 
 
-_VERB_CARDS, VERB_FEATURES, _IRREGULAR_REFERENCE = _build_verb_tables()
+_VERB_CARDS, VERB_FEATURES, _IRREGULAR_REFERENCE = build_verb_tables(_VERBS)
 
 # A gloss gives the intended sense whenever a verb can take several prepositions.
 # Entries contain: stable ID, English cue, dictionary form, sentence, missing preposition.

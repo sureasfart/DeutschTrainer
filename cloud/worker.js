@@ -29,7 +29,7 @@ async function question(db,deck,index){
   if(!c)return {index,cue:"此题已移除",prompt:"请跳过此题。",options:[],kind:"词条",direction:directions[dir]};
   let cue=c.german,prompt=c.prompt,choices=[];
   if(dir==="de-en"){
-    const others=await db.prepare("SELECT DISTINCT english FROM cards WHERE category=? AND english<>'' AND english NOT IN (SELECT english FROM cards WHERE german=?) ORDER BY random() LIMIT 2").bind(c.category,c.german).all();
+    const others=await db.prepare("SELECT DISTINCT english FROM cards WHERE category=? AND coalesce(tense,'')='' AND english<>'' AND english NOT IN (SELECT english FROM cards WHERE german=?) ORDER BY random() LIMIT 2").bind(c.category,c.german).all();
     if(others.results.length) choices=shuffle([c.english,...others.results.map(v=>v.english)]);
     prompt=choices.length?"请选择对应的英语释义。":"写出对应的英语释义。";
   }else cue=c.mode==="正常题型"?c.english:c.german.replace(/^(der|die|das) /u,"");
@@ -54,8 +54,17 @@ async function start(db,name,d){
     if(f.category!==defaults.category){where.push("category=?");params.push(Object.keys(categories).find(k=>categories[k]===f.category));}
     if(dir==="en-de")where.push("mode='正常题型'");
     if(dir==="en-de"&&f.category==="动词")for(const k of ["tense","person"])if(f[k]!==defaults[k]){where.push(k+"=?");params.push(f[k]);}
-    let sql="SELECT min(id) id FROM cards"+(where.length?" WHERE "+where.join(" AND "):"")+" GROUP BY "+(dir==="de-en"?"german,english":"id")+" ORDER BY random() LIMIT 100";
+    // Translation back to English uses each verb's meaning card. Mixed rounds
+    // give infinitives and conjugations separate shares alongside other types.
+    const mixed=f.category===defaults.category;
+    const pool=dir==="de-en"
+      ? "SELECT min(id) id,category,0 AS conjugation FROM cards WHERE "+where.join(" AND ")+" AND coalesce(tense,'')='' GROUP BY category,german,english"
+      : "SELECT id,category,tense<>'' AS conjugation FROM cards WHERE "+where.join(" AND ");
+    const sql=mixed
+      ? "SELECT id FROM ("+pool+") ORDER BY row_number() OVER (PARTITION BY category,conjugation ORDER BY random()),random() LIMIT 100"
+      : pool+" ORDER BY random() LIMIT 100";
     deck=(await db.prepare(sql).bind(...params).all()).results.map(c=>[c.id,dir]);
+    if(mixed)shuffle(deck);
     await db.prepare("UPDATE users SET filters=? WHERE name=?").bind(JSON.stringify(f),name).run();
   }
   const id=crypto.randomUUID();
