@@ -2,7 +2,7 @@
 
 const $ = id => document.getElementById(id);
 const pages = {practice:"词汇练习", mistakes:"错题集", library:"词库管理", reference:"速查表"};
-const labels = {category:"题目类型", direction:"练习方向", level:"词汇等级", tense:"动词时态", person:"动词人称"};
+const labels = {category:"题目类型", direction:"练习方向", level:"词汇等级", tense:"动词时态", person:"动词人称", noun_mode:"名词专项"};
 let state, page = "practice", revision = 0, session, feedback = "", review = null;
 let section, cardTerm = "", cardCategory = "", offset = 0, modalSave;
 const view = $("view");
@@ -149,6 +149,7 @@ async function practice(rev) {
     const controls = el("div", undefined, "controls");
     for (const [key, title] of Object.entries(labels)) {
       if (!state.options[key]) continue;
+      if (key === "noun_mode" && !grammar) continue;
       if (["tense","person"].includes(key) && filters.category !== "动词") continue;
       const node = select(state.options[key], filters[key], async v => {filters[key] = v; feedback = ""; await render();});
       node.disabled = (grammar && key === "category") || (["tense","person"].includes(key) && filters.direction !== "英语 → 德语");

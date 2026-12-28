@@ -21,21 +21,30 @@ const {data:s}=await api("state",{},a);
 assert.equal(s.admin,false);
 assert.deepEqual(s.options.category,["全部类型","名词","动词","介词","固定搭配","形容词","副词","连词","代词","限定词"]);
 assert.deepEqual(s.options.direction,["英语 → 德语","德语 → 英语","德语词形"]);
-assert.ok(!("noun_mode" in s.options));
+assert.deepEqual(s.options.noun_mode,["全部题型","只填冠词","只填复数"]);
+assert.equal(s.filters.noun_mode,"全部题型");
 assert.equal((await api("cards",{},admin)).data.count,6990);
 for (const [level,expected] of [["A1",36],["A2",36],["B1",41],["B2",36]]) {
  const translation=(await api("round",{filters:{...s.filters,level,direction:"德语 → 英语"}},a)).data;
  assert.equal(translation.total,expected);
  assert.ok(translation.question.options.length && translation.question.options.every(text=>text.trim()));
- const filters={...s.filters,level,category:"名词",direction:"德语词形",noun_mode:"只填复数"};
+ const filters={...s.filters,level,category:"名词",direction:"德语词形"};
  const forms=(await api("round",{filters},a)).data;
  assert.equal(forms.total,100);
  assert.equal(forms.question.direction,"德语词形");
  assert.ok(["只填主格单数定冠词。","只填主格复数名词。"].includes(forms.question.prompt));
  assert.ok(forms.question.cue.trim());
- const saved=(await api("state",{},a)).data.filters;
- assert.equal(saved.level,level);
- assert.ok(!("noun_mode" in saved));
+ for(const [noun_mode,prompt] of [["只填冠词","只填主格单数定冠词。"],["只填复数","只填主格复数名词。"]]){
+   const drill=(await api("round",{filters:{...filters,noun_mode}},a)).data;
+   assert.equal(drill.total,100);
+   assert.equal(drill.question.prompt,prompt);
+   const saved=(await api("state",{},a)).data.filters;
+   assert.equal(saved.level,level);
+   assert.equal(saved.noun_mode,noun_mode);
+   const reverse=(await api("round",{filters:{...saved,direction:"德语 → 英语"}},a)).data;
+   assert.equal(reverse.total,level.startsWith("A")?10:11);
+   assert.equal(reverse.question.direction,"德语 → 英语");
+ }
 }
 assert.equal((await api("cards",{},a)).status,403);
 assert.equal((await api("stats")).status,401);

@@ -3,11 +3,11 @@ import {digest,login,passwordHash,reject,secret} from "./auth.mjs";
 
 const categories={noun:"名词",verb:"动词",prep:"介词",phrase:"固定搭配",adj:"形容词",adv:"副词",conj:"连词",pron:"代词",det:"限定词"};
 const directions={"en-de":"英语 → 德语","de-en":"德语 → 英语","de-form":"德语词形"};
-const options={...resources.filters,category:["全部类型",...Object.values(categories)],direction:Object.values(directions),level:["全部等级","A1","A2","B1","B2"]};
+const options={...resources.filters,category:["全部类型",...Object.values(categories)],direction:Object.values(directions),level:["全部等级","A1","A2","B1","B2"],noun_mode:["全部题型","只填冠词","只填复数"]};
 const defaults=Object.fromEntries(Object.entries(options).map(([k,v])=>[k,v[0]]));
 function practiceFilters(saved){
   const filters={...defaults,...saved};
-  delete filters.noun_mode; // Older accounts may still have a single drill selected.
+  if(filters.noun_mode==="正常题型")filters.noun_mode=defaults.noun_mode;
   if(filters.direction===directions["de-form"])filters.category=categories.noun;
   return filters;
 }
@@ -46,8 +46,10 @@ async function start(db,name,d){
     if(!d.filters||Object.keys(options).some(k=>!options[k].includes(f[k])))reject("练习条件无效。");
     const dir=Object.keys(directions).find(k=>directions[k]===f.direction);
     const where=[],params=[];
-    if(dir==="de-form")where.push("category='noun' AND mode IN ('只填冠词','只填复数')");
-    else where.push("english<>''");
+    if(dir==="de-form"){
+      if(f.noun_mode===defaults.noun_mode)where.push("mode IN ('只填冠词','只填复数')");
+      else {where.push("mode=?");params.push(f.noun_mode);}
+    }else where.push("english<>''");
     if(f.level!==defaults.level){where.push("id IN (SELECT card FROM card_levels WHERE level=?)");params.push(f.level);}
     if(f.category!==defaults.category){where.push("category=?");params.push(Object.keys(categories).find(k=>categories[k]===f.category));}
     if(dir==="en-de")where.push("mode='正常题型'");
