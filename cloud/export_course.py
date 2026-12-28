@@ -16,7 +16,6 @@ FILTERS = {
     "direction": ["英语 → 德语", "德语 → 英语", "德语词形"],
     "tense": ["全部时态", *TENSES],
     "person": ["全部人称", "ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"],
-    "noun_mode": ["全部题型", "正常题型", "只填冠词", "只填复数"],
 }
 
 

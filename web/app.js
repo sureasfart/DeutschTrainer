@@ -2,7 +2,7 @@
 
 const $ = id => document.getElementById(id);
 const pages = {practice:"词汇练习", mistakes:"错题集", library:"词库管理", reference:"速查表"};
-const labels = {category:"题目类型", direction:"练习方向", level:"词汇等级（估计）", tense:"动词时态", person:"动词人称", noun_mode:"名词专项"};
+const labels = {category:"题目类型", direction:"练习方向", level:"词汇等级", tense:"动词时态", person:"动词人称"};
 let state, page = "practice", revision = 0, session, feedback = "", review = null;
 let section, cardTerm = "", cardCategory = "", offset = 0, modalSave;
 const view = $("view");
@@ -144,19 +144,13 @@ $("dialogForm").onsubmit = async event => {
 async function practice(rev) {
   const filters = state.filters;
   const grammar = filters.direction === "德语词形";
-  if (grammar) {
-    filters.category = "名词";
-    if (filters.noun_mode === "正常题型") filters.noun_mode = "全部题型";
-  }
+  if (grammar) filters.category = "名词";
   if (!review) {
     const controls = el("div", undefined, "controls");
     for (const [key, title] of Object.entries(labels)) {
       if (!state.options[key]) continue;
       if (["tense","person"].includes(key) && filters.category !== "动词") continue;
-      if (key === "noun_mode" && (filters.category !== "名词" || filters.direction === "德语 → 英语")) continue;
-      let options = state.options[key];
-      if (grammar && key === "noun_mode") options = options.filter(x => x !== "正常题型");
-      const node = select(options, filters[key], async v => {filters[key] = v; feedback = ""; await render();});
+      const node = select(state.options[key], filters[key], async v => {filters[key] = v; feedback = ""; await render();});
       node.disabled = (grammar && key === "category") || (["tense","person"].includes(key) && filters.direction !== "英语 → 德语");
       const label = el("label",title); label.append(node); controls.append(label);
     }

@@ -1,10 +1,16 @@
 import resources from "./reference.json";
 import {digest,login,passwordHash,reject,secret} from "./auth.mjs";
 
-const categories={noun:"名词",verb:"动词",prep:"介词",phrase:"固定搭配",adj:"形容词"};
+const categories={noun:"名词",verb:"动词",prep:"介词",phrase:"固定搭配",adj:"形容词",adv:"副词",conj:"连词",pron:"代词",det:"限定词"};
 const directions={"en-de":"英语 → 德语","de-en":"德语 → 英语","de-form":"德语词形"};
 const options={...resources.filters,category:["全部类型",...Object.values(categories)],direction:Object.values(directions),level:["全部等级","A1","A2","B1","B2"]};
 const defaults=Object.fromEntries(Object.entries(options).map(([k,v])=>[k,v[0]]));
+function practiceFilters(saved){
+  const filters={...defaults,...saved};
+  delete filters.noun_mode; // Older accounts may still have a single drill selected.
+  if(filters.direction===directions["de-form"])filters.category=categories.noun;
+  return filters;
+}
 const date=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 const fold=s=>s.normalize("NFC").trim().replace(/\s+/gu," ").toLowerCase().replaceAll("ß","ss");
 const response=x=>Response.json(x,{headers:{"Cache-Control":"no-store"}});
@@ -36,15 +42,15 @@ async function start(db,name,d){
     if(d.review!=="all")rows=rows.filter(c=>c.id===d.review[0]&&c.direction===d.review[1]);
     deck=rows.map(c=>[c.id,c.direction]);
   }else{
-    const f={level:defaults.level,...d.filters};
-    if(!f||Object.keys(options).some(k=>!options[k].includes(f[k])))reject("练习条件无效。");
+    const f=practiceFilters(d.filters);
+    if(!d.filters||Object.keys(options).some(k=>!options[k].includes(f[k])))reject("练习条件无效。");
     const dir=Object.keys(directions).find(k=>directions[k]===f.direction);
     const where=[],params=[];
     if(dir==="de-form")where.push("category='noun' AND mode IN ('只填冠词','只填复数')");
     else where.push("english<>''");
     if(f.level!==defaults.level){where.push("id IN (SELECT card FROM card_levels WHERE level=?)");params.push(f.level);}
     if(f.category!==defaults.category){where.push("category=?");params.push(Object.keys(categories).find(k=>categories[k]===f.category));}
-    if(dir!=="de-en"&&f.category==="名词"&&f.noun_mode!==defaults.noun_mode){where.push("mode=?");params.push(f.noun_mode);}
+    if(dir==="en-de")where.push("mode='正常题型'");
     if(dir==="en-de"&&f.category==="动词")for(const k of ["tense","person"])if(f[k]!==defaults[k]){where.push(k+"=?");params.push(f[k]);}
     let sql="SELECT min(id) id FROM cards"+(where.length?" WHERE "+where.join(" AND "):"")+" GROUP BY "+(dir==="de-en"?"german,english":"id")+" ORDER BY random() LIMIT 100";
     deck=(await db.prepare(sql).bind(...params).all()).results.map(c=>[c.id,dir]);
@@ -84,7 +90,7 @@ async function handle(req,env){
   const user=token&&await db.prepare("SELECT u.* FROM users u JOIN sessions s ON u.name=s.name WHERE s.token=? AND s.expires>unixepoch()").bind(token).first();
   if(!user)reject("请登录",401);
   const name=user.name;
-  if(op==="state")return response({cloud:true,shared:true,admin:!!user.admin,username:name,nickname:user.nickname,library:"default",libraries:[["default","默认词库"]],categories,directions,filters:{...defaults,...JSON.parse(user.filters)},options,sections:Object.keys(resources.tables),theme:user.theme,stats:await stats(db,name)});
+  if(op==="state")return response({cloud:true,shared:true,admin:!!user.admin,username:name,nickname:user.nickname,library:"default",libraries:[["default","默认词库"]],categories,directions,filters:practiceFilters(JSON.parse(user.filters)),options,sections:Object.keys(resources.tables),theme:user.theme,stats:await stats(db,name)});
   if(op==="nickname"){
     if(typeof d.nickname!=="string")reject("昵称无效。");
     const nickname=d.nickname.trim();
