@@ -1,8 +1,8 @@
 # 词间 · 德语学习手册
 
-一款离线的德语词汇练习桌面应用。界面使用简体中文，学习材料使用英语和德语。首次打开就可以练习，答题记录保存在本机。
+一款离线的德语词汇练习桌面应用。界面使用简体中文，学习材料使用英语和德语。安装完成后打开即可直接练习，答题记录保存在本机。
 
-`main` 是正式发布的桌面版。可在[web 分支](https://github.com/sureasfart/DeutschTrainer-Web/tree/web) 访问 Web 版。
+`main` 分支为桌面应用版，主要是课程作业内容，为了自己和朋友使用方便又做了web版，但目前不支持用户自定义词库。可在[web 分支](https://github.com/sureasfart/DeutschTrainer-Web/tree/web) 访问 Web 版。
 
 ## Windows 免安装包
 
